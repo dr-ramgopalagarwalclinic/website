@@ -96,6 +96,7 @@
 
     if (messageEl && !messageEl.value.trim()) {
       messageEl.value = `Inquiry for ${testName} (${categoryLabel}, listed tariff Rs. ${Number(price).toLocaleString('en-IN')}). Please confirm timing and preparation.`;
+      messageEl.dispatchEvent(new Event('input'));
     }
 
     if (contactSection) {
@@ -236,6 +237,16 @@
         gridRoot.appendChild(fallback);
       });
   }
+
+  // Auto-grow underline textareas cleanly without initial gap
+  document.querySelectorAll('.u-field__control--textarea').forEach((ta) => {
+    const resize = () => {
+      ta.style.height = 'auto';
+      ta.style.height = `${Math.max(44, ta.scrollHeight)}px`;
+    };
+    ta.addEventListener('input', resize);
+    resize();
+  });
 
   // Contact and Appointment Forms
   const forms = Array.from(document.querySelectorAll('.js-contact-form'));
