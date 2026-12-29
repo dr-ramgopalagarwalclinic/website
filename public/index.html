@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -153,7 +153,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#facilities">Facilities</a></li>
-          <li><a class="nav-link" href="#services">Tests &amp; Fees</a></li>
+          <li><a class="nav-link" href="/tests-and-fees">Tests &amp; Fees</a></li>
           <li><a class="nav-link" href="#preparation">Preparation</a></li>
           <li><a class="nav-link" href="#reviews">Profiles</a></li>
           <li><a class="nav-link" href="#faq">FAQ</a></li>
@@ -191,7 +191,7 @@
         <ul class="mobile-drawer__list">
           <li><a class="mobile-drawer__link" href="#about">About Dr. Pravin Agarwal</a></li>
           <li><a class="mobile-drawer__link" href="#facilities">Medical Facilities</a></li>
-          <li><a class="mobile-drawer__link" href="#services">Diagnostic Tests &amp; Fees</a></li>
+          <li><a class="mobile-drawer__link" href="/tests-and-fees">Diagnostic Tests &amp; Fees</a></li>
           <li><a class="mobile-drawer__link" href="#preparation">Preparation Guide</a></li>
           <li><a class="mobile-drawer__link" href="#reviews">Verified Profiles</a></li>
           <li><a class="mobile-drawer__link" href="#faq">FAQ</a></li>
@@ -220,7 +220,7 @@
           </div>
           <div class="hero__cta-row">
             <a class="btn btn--primary" href="#contact">Book Appointment or Scan</a>
-            <a class="btn btn--outline" href="#services">View Diagnostic Fees</a>
+            <a class="btn btn--outline" href="/tests-and-fees">View Diagnostic Fees</a>
           </div>
         </div>
 
@@ -429,7 +429,7 @@
             <div class="facility-row__num">01</div>
             <h3 class="facility-row__title">Ultrasonography (USG)</h3>
             <p class="facility-row__desc">Abdomen, pregnancy, combined abdomen + pregnancy, thyroid, scrotal, and antenatal NT-NB scans performed by a PG-certified ultrasonologist.</p>
-            <a class="facility-row__arrow" href="#services" aria-label="View Ultrasound fees">
+            <a class="facility-row__arrow" href="/tests-and-fees?category=ultrasound" aria-label="View Ultrasound fees">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -441,7 +441,7 @@
             <div class="facility-row__num">02</div>
             <h3 class="facility-row__title">Digital X-Ray</h3>
             <p class="facility-row__desc">Clear digital radiography for chest, shoulder, limbs, joints, skull, cervical and lumbar spine, K.U.B. abdomen, sinuses (P.N.S.), and dental imaging.</p>
-            <a class="facility-row__arrow" href="#services" aria-label="View Digital X-Ray fees">
+            <a class="facility-row__arrow" href="/tests-and-fees?category=xray" aria-label="View Digital X-Ray fees">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -465,7 +465,7 @@
             <div class="facility-row__num">04</div>
             <h3 class="facility-row__title">Pathology &amp; Blood Lab</h3>
             <p class="facility-row__desc">5-part CBC, Dengue, Malaria, Typhidot, LFT, KFT, HbA1c, Thyroid (T3, T4, TSH), Vitamin D3, and preventive full health checkup packages.</p>
-            <a class="facility-row__arrow" href="#services" aria-label="View Pathology fees">
+            <a class="facility-row__arrow" href="/tests-and-fees?category=fever" aria-label="View Pathology fees">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -477,7 +477,7 @@
             <div class="facility-row__num">05</div>
             <h3 class="facility-row__title">Cardiac &amp; ECG Screening</h3>
             <p class="facility-row__desc">In-house Electrocardiogram (ECG), Lipid Profile, Cholesterol, Troponin-T, and Troponin-I testing for prompt heart health evaluation.</p>
-            <a class="facility-row__arrow" href="#services" aria-label="View Cardiac and ECG fees">
+            <a class="facility-row__arrow" href="/tests-and-fees?category=heart" aria-label="View Cardiac and ECG fees">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -500,45 +500,35 @@
       </div>
     </section>
 
-    <!-- Section 5: Interactive Diagnostic Services & Tariff Directory -->
+    <!-- Section 5: Clean Diagnostic Categories Summary (Full 53-test list on /tests-and-fees) -->
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header section-header--row">
           <div>
-            <span class="eyebrow">Services &amp; Tariff List</span>
-            <h2 class="section-title" id="services-heading">Diagnostic Tests, Scans &amp; Consultation Fees</h2>
+            <span class="eyebrow">Diagnostic Categories</span>
+            <h2 class="section-title" id="services-heading">Tests, Scans &amp; Panels Available</h2>
           </div>
           <p class="section-lead">
-            Physician consultation fee is <strong>Rs. 300</strong>. Filter by category or search any test below, and click <strong>Inquire</strong> to pre-fill the appointment form.
+            Physician consultation fee is <strong>Rs. 300</strong>. Select a diagnostic category below to view individual test prices on our dedicated Tests &amp; Fees page.
           </p>
         </div>
 
-        <div class="catalog-toolbar">
-          <div class="filter-tabs" id="service-tabs" role="group" aria-label="Filter diagnostic services by category">
-            <button type="button" class="filter-tab" data-category="all" aria-pressed="true">All Categories</button>
-          </div>
-          <div class="search-box">
-            <label class="sr-only" for="service-search">Search diagnostic test or scan</label>
-            <input
-              id="service-search"
-              class="search-input"
-              type="search"
-              placeholder="Search e.g. Ultrasound, CBC, ECG, Thyroid"
-              autocomplete="off"
-            />
-          </div>
+        <div class="category-grid" id="category-overview-grid">
+          <!-- Populated from /data/services.json -->
         </div>
 
-        <div class="catalog-summary" id="catalog-summary" aria-live="polite"></div>
-
-        <div class="services-grid" id="services-grid" aria-live="polite">
-          <!-- Populated from /data/services.json -->
+        <div class="services-cta-bar">
+          <div>
+            <strong>Looking for a specific test or full tariff?</strong>
+            <div style="font-size: 14.5px; color: var(--color-text-body);">Search all 53 cataloged scans, blood tests, and checkup packages with live pricing.</div>
+          </div>
+          <a class="btn btn--primary" href="/tests-and-fees">View All 53 Tests &amp; Fees &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Soft Ice-Blue Preparation Band (Zero dark sections) -->
-    <section class="section section--soft-blue" id="preparation" aria-labelledby="prep-heading">
+    <!-- Section 6: Soft Ice-Blue Preparation Band -->
+    <section class="section section--ice" id="preparation" aria-labelledby="prep-heading">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Care at Every Step</span>
@@ -696,7 +686,7 @@
             <p class="highlight-card__desc">
               Clear rates across 53 diagnostic tests and scans, plus Rs. 300 physician consultation with Dr. Pravin Kumar Agarwal.
             </p>
-            <a class="highlight-card__link" href="#services">View test &amp; fee list &rarr;</a>
+            <a class="highlight-card__link" href="/tests-and-fees">View test &amp; fee list &rarr;</a>
           </div>
         </aside>
       </div>
@@ -713,7 +703,7 @@
             <li><a href="#top">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#services">Tests &amp; Fees</a></li>
+            <li><a href="/tests-and-fees">Tests &amp; Fees</a></li>
             <li><a href="#preparation">Preparation Guide</a></li>
             <li><a href="#reviews">Verified Profiles</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -801,6 +791,6 @@
     </a>
   </div>
 
-  <script src="/app.js?v=8" defer></script>
+  <script src="/app.js?v=9" defer></script>
 </body>
 </html>

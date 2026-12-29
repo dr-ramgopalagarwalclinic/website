@@ -836,8 +836,9 @@ p {
 }
 
 .u-field__control--textarea {
-  min-height: 44px;
-  line-height: 1.5;
+  min-height: 38px;
+  padding: 8px 0 6px;
+  line-height: 1.45;
   resize: none;
   overflow: hidden;
 }
@@ -885,9 +886,10 @@ p {
 
 .form-status.is-success {
   display: block;
-  background: var(--color-success-bg);
-  color: var(--color-success);
-  border: 1px solid #a6f4c5;
+  background: var(--color-bg-white);
+  color: var(--color-text-dark);
+  border: 1.5px solid var(--color-border-input);
+  box-shadow: 0 4px 14px rgba(0, 26, 41, 0.06);
 }
 
 .form-status.is-error {
@@ -905,7 +907,7 @@ p {
   overflow: hidden;
 }
 
-/* Generic Sections */
+/* Generic Sections (Crisp Alternating White & Soft Ice-Blue) */
 .section {
   padding-block: var(--space-section);
   background-color: var(--color-bg-white);
@@ -913,18 +915,17 @@ p {
 
 .section--ice {
   background-color: var(--color-bg-ice);
+  border-top: 1px solid rgba(220, 225, 233, 0.6);
+  border-bottom: 1px solid rgba(220, 225, 233, 0.6);
 }
 
 .section--ice-alt {
-  background-color: var(--color-bg-ice-alt);
+  background-color: var(--color-bg-white);
+  border-top: 1px solid var(--color-border);
 }
 
 .section--soft-blue {
-  background-color: var(--color-bg-ice);
-  background-image: radial-gradient(circle at 15% 20%, rgba(16, 130, 227, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(0, 141, 235, 0.05), transparent 48%);
-  border-top: 1px solid rgba(207, 213, 216, 0.55);
-  border-bottom: 1px solid rgba(207, 213, 216, 0.55);
+  background-color: var(--color-bg-white);
 }
 
 /* About Us & Our Approach (Matching drvikasbansalneuro.com rhythm) */
@@ -1097,6 +1098,171 @@ p {
   background: var(--color-primary-bright);
   border-color: var(--color-primary-bright);
   color: var(--color-text-light);
+}
+
+/* Homepage Compact 8-Category Diagnostic Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1020px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.category-tile {
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease);
+}
+
+.category-tile:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.category-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.category-tile__badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3277b1;
+  background: var(--color-bg-ice);
+  border: 1px solid #d5e6f7;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.category-tile__count {
+  font-size: 12.5px;
+  color: var(--color-text-body);
+  font-weight: 500;
+}
+
+.category-tile__title {
+  font-size: 19px;
+  line-height: 1.28;
+  margin-bottom: 8px;
+}
+
+.category-tile__desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-body);
+}
+
+.category-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #edf2f7;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.category-tile__link {
+  color: var(--color-primary);
+}
+
+.services-cta-bar {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--color-bg-ice);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+/* Subpage Header Banner (for /tests-and-fees) */
+.page-banner {
+  background-color: var(--color-bg-ice);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 48px 52px;
+}
+
+.page-banner__crumb {
+  font-size: 13px;
+  color: var(--color-text-body);
+  margin-bottom: 12px;
+}
+
+.page-banner__crumb a {
+  font-weight: 700;
+}
+
+.page-banner__title {
+  font-size: clamp(30px, 3.8vw, 44px);
+  line-height: 1.13;
+  margin-bottom: 12px;
+}
+
+.page-banner__sub {
+  font-size: 17px;
+  color: var(--color-text-body);
+  max-width: 680px;
+}
+
+.consult-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+  background: var(--color-bg-ice);
+  border: 1px solid #cfe2f5;
+  border-radius: var(--radius-card);
+  margin-bottom: 32px;
+}
+
+.consult-banner__title {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.consult-banner__desc {
+  font-size: 15px;
+  color: var(--color-text-body);
+}
+
+.consult-banner__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.consult-banner__fee {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-dark);
 }
 
 /* Diagnostic Tests & Fees Directory */
@@ -1412,42 +1578,40 @@ p {
 }
 
 .highlight-card--blue {
-  background: #eaf3fc;
-  border: 1.5px solid #c5dff8;
-  color: var(--color-text-dark);
+  background: #3277b1;
+  color: var(--color-text-light);
   box-shadow: var(--shadow-card);
 }
 
 .highlight-card--blue .highlight-card__label {
-  color: var(--color-primary-deep);
+  color: #dceeff;
   opacity: 1;
 }
 
 .highlight-card--blue .highlight-card__title {
-  color: var(--color-text-dark);
+  color: var(--color-text-light);
 }
 
 .highlight-card--blue .highlight-card__desc {
-  color: var(--color-text-body);
+  color: rgba(253, 253, 253, 0.92);
 }
 
 .highlight-card--blue .highlight-card__link {
-  color: var(--color-primary-deep);
+  color: var(--color-text-light);
 }
 
 .highlight-card--blue .highlight-card__link:hover {
-  color: var(--color-primary-hover);
+  color: #dceeff;
 }
 
 .highlight-card--soft {
-  background: var(--color-bg-white);
-  border: 1.5px solid var(--color-border);
+  background: var(--color-bg-ice);
+  border: 1px solid var(--color-border);
   color: var(--color-text-dark);
-  box-shadow: var(--shadow-card);
 }
 
 .highlight-card--soft .highlight-card__label {
-  color: var(--color-primary);
+  color: #3277b1;
   opacity: 1;
 }
 
@@ -1460,7 +1624,7 @@ p {
 }
 
 .highlight-card--soft .highlight-card__link {
-  color: var(--color-primary);
+  color: #3277b1;
 }
 
 .highlight-card--soft .highlight-card__link:hover {
@@ -1578,13 +1742,12 @@ p {
   text-decoration: underline;
 }
 
-/* Light Ice-Blue Medical Footer with Embedded Shikohabad Map */
+/* Light Ice-Blue Medical Footer (Clearly separated from white FAQ above) */
 .site-footer {
-  background-color: var(--color-bg-ice);
-  background-image: linear-gradient(180deg, #eef6ff 0%, #f4faff 100%);
+  background-color: #ebf2fa;
   color: var(--color-text-body);
-  border-top: 1px solid var(--color-border);
-  padding-block: 68px 96px;
+  border-top: 1px solid #d4e1ef;
+  padding-block: 64px 96px;
 }
 
 .footer-grid {

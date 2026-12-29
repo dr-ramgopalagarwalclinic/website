@@ -1,7 +1,7 @@
 /**
  * Dr. Pravin Kumar Agarwal | Dr. Ramgopal Agarwal Diagnostic Clinic
- * Client interactions: navigation drawer, FAQ accordion, diagnostic catalog
- * filtering with click-to-inquire pre-fill, and Resend contact form submission.
+ * Client interactions: navigation drawer, FAQ accordion, homepage category overview,
+ * /tests-and-fees filtering/search with Inquire redirect, and Resend contact form.
  */
 
 (function () {
@@ -61,16 +61,6 @@
     });
   });
 
-  // Diagnostic Services Catalog
-  const tabsRoot = document.getElementById('service-tabs');
-  const gridRoot = document.getElementById('services-grid');
-  const summaryRoot = document.getElementById('catalog-summary');
-  const searchInput = document.getElementById('service-search');
-
-  let catalogData = null;
-  let activeCategory = 'all';
-  let searchQuery = '';
-
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -78,11 +68,21 @@
     return el;
   }
 
-  function prefillContactForTest(categoryLabel, testName, price) {
+  function applyTestPrefill(categoryLabel, testName, price) {
     const contactSection = document.getElementById('contact');
     const selectEl = document.getElementById('contact-service');
     const messageEl = document.getElementById('contact-message');
     const nameEl = document.getElementById('contact-name');
+
+    if (!contactSection) {
+      const params = new URLSearchParams({
+        test: testName,
+        category: categoryLabel,
+        price: String(price),
+      });
+      window.location.href = `/?${params.toString()}#contact`;
+      return;
+    }
 
     if (selectEl) {
       const optionValue = `${testName} (Rs. ${Number(price).toLocaleString('en-IN')})`;
@@ -94,18 +94,60 @@
       selectEl.value = optionValue;
     }
 
-    if (messageEl && !messageEl.value.trim()) {
+    if (messageEl) {
       messageEl.value = `Inquiry for ${testName} (${categoryLabel}, listed tariff Rs. ${Number(price).toLocaleString('en-IN')}). Please confirm timing and preparation.`;
       messageEl.dispatchEvent(new Event('input'));
     }
 
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (nameEl) {
       setTimeout(() => nameEl.focus({ preventScroll: true }), 250);
     }
   }
+
+  // Homepage Compact 8-Category Overview
+  const overviewRoot = document.getElementById('category-overview-grid');
+
+  function renderCategoryOverview(data) {
+    if (!overviewRoot) return;
+    overviewRoot.innerHTML = '';
+
+    (data.categories || []).forEach((cat) => {
+      const prices = (cat.items || []).map((i) => Number(i.price)).filter((n) => n > 0);
+      const minPrice = prices.length ? Math.min(...prices) : 0;
+
+      const tile = createEl('a', 'category-tile');
+      tile.href = `/tests-and-fees?category=${encodeURIComponent(cat.id)}`;
+
+      const body = createEl('div');
+      const top = createEl('div', 'category-tile__top');
+      top.appendChild(createEl('span', 'category-tile__badge', cat.badge));
+      top.appendChild(createEl('span', 'category-tile__count', `${cat.items.length} tests`));
+      body.appendChild(top);
+      body.appendChild(createEl('h3', 'category-tile__title', cat.label));
+      body.appendChild(createEl('p', 'category-tile__desc', cat.summary));
+
+      const foot = createEl('div', 'category-tile__foot');
+      foot.appendChild(
+        createEl('span', '', minPrice ? `From Rs. ${minPrice.toLocaleString('en-IN')}` : 'View fees')
+      );
+      foot.appendChild(createEl('span', 'category-tile__link', 'View Tests ->'));
+
+      tile.appendChild(body);
+      tile.appendChild(foot);
+      overviewRoot.appendChild(tile);
+    });
+  }
+
+  // Dedicated /tests-and-fees Full Directory
+  const tabsRoot = document.getElementById('service-tabs');
+  const gridRoot = document.getElementById('services-grid');
+  const summaryRoot = document.getElementById('catalog-summary');
+  const searchInput = document.getElementById('service-search');
+
+  let catalogData = null;
+  let activeCategory = 'all';
+  let searchQuery = '';
 
   function renderCatalog() {
     if (!gridRoot || !catalogData) return;
@@ -174,7 +216,7 @@
         bookBtn.type = 'button';
         bookBtn.setAttribute('aria-label', `Inquire about ${item.name}`);
         bookBtn.addEventListener('click', () =>
-          prefillContactForTest(cat.label, item.name, item.price)
+          applyTestPrefill(cat.label, item.name, item.price)
         );
         actions.appendChild(bookBtn);
 
@@ -193,9 +235,14 @@
       const btn = createEl('button', 'filter-tab', cat.label);
       btn.type = 'button';
       btn.dataset.category = cat.id;
-      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-pressed', activeCategory === cat.id ? 'true' : 'false');
       tabsRoot.appendChild(btn);
     });
+
+    const allBtn = tabsRoot.querySelector('[data-category="all"]');
+    if (allBtn) {
+      allBtn.setAttribute('aria-pressed', activeCategory === 'all' ? 'true' : 'false');
+    }
 
     tabsRoot.addEventListener('click', (event) => {
       const btn = event.target.closest('.filter-tab');
@@ -215,7 +262,8 @@
     });
   }
 
-  if (gridRoot) {
+  if (overviewRoot || gridRoot) {
+    const initialCategory = new URLSearchParams(window.location.search).get('category');
     fetch('/data/services.json')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load service catalog');
@@ -223,18 +271,28 @@
       })
       .then((data) => {
         catalogData = data;
-        initServiceTabs(data.categories || []);
-        renderCatalog();
+        if (overviewRoot) {
+          renderCategoryOverview(data);
+        }
+        if (gridRoot) {
+          if (initialCategory && (data.categories || []).some((c) => c.id === initialCategory)) {
+            activeCategory = initialCategory;
+          }
+          initServiceTabs(data.categories || []);
+          renderCatalog();
+        }
       })
       .catch(() => {
-        gridRoot.innerHTML = '';
+        const target = gridRoot || overviewRoot;
+        if (!target) return;
+        target.innerHTML = '';
         const fallback = createEl(
           'div',
           'empty-state',
           'Diagnostic menu is temporarily unavailable. Please call +91 90589 85577 or +91 89238 35003 for test fees and slots.'
         );
         fallback.style.gridColumn = '1 / -1';
-        gridRoot.appendChild(fallback);
+        target.appendChild(fallback);
       });
   }
 
@@ -242,11 +300,22 @@
   document.querySelectorAll('.u-field__control--textarea').forEach((ta) => {
     const resize = () => {
       ta.style.height = 'auto';
-      ta.style.height = `${Math.max(44, ta.scrollHeight)}px`;
+      ta.style.height = `${Math.max(38, ta.scrollHeight)}px`;
     };
     ta.addEventListener('input', resize);
     resize();
   });
+
+  // Apply pre-fill if redirected from /tests-and-fees?test=...
+  const urlParams = new URLSearchParams(window.location.search);
+  const prefillTest = urlParams.get('test');
+  if (prefillTest && document.getElementById('contact')) {
+    applyTestPrefill(
+      urlParams.get('category') || 'Diagnostic Service',
+      prefillTest,
+      urlParams.get('price') || '0'
+    );
+  }
 
   // Contact and Appointment Forms
   const forms = Array.from(document.querySelectorAll('.js-contact-form'));
@@ -344,6 +413,8 @@
         }
 
         form.reset();
+        const ta = form.querySelector('.u-field__control--textarea');
+        if (ta) ta.dispatchEvent(new Event('input'));
         setStatus(
           statusEl,
           'success',
