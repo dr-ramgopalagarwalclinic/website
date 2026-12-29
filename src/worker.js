@@ -4,7 +4,169 @@
  */
 
 const MAX_BODY_BYTES = 16 * 1024;
+const MAX_SYNC_BODY_BYTES = 256 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const KV_SERVICES_KEY = 'services:main';
+
+const CLINIC_PRICE_ALIASES = {
+  'ultrasound abdomen': ['abdomen', 'usg abdomen', 'ultrasound abdomen'],
+  'pregnancy ultrasound': ['pregnancy', 'usg pregnancy', 'pregnancy ultrasound'],
+  'abdomen + pregnancy scan': ['abdomen + pregnancy', 'abdomen + pregnancy scan'],
+  'scrotal (testis) ultrasound': ['scrotal (testis)', 'scrotal ultrasound', 'scrotal (testis) ultrasound'],
+  'thyroid ultrasound': ['thyroid ultrasound', 'thyroid'],
+  'antenatal / nt-nb scan': ['anti n.b. scan', 'nt-nb scan', 'antenatal / nt-nb scan'],
+  'x-ray chest': ['chest', 'chest pa', 'x-ray chest'],
+  'x-ray shoulder / elbow / wrist / hand': ['soulder', 'shoulder', 'elbow', 'wrist', 'hand', 'x-ray shoulder / elbow / wrist / hand'],
+  'x-ray hip / thigh / knee / ankle / foot': ['hip', 'thigh', 'knee', 'ankle', 'foot', 'x-ray hip / thigh / knee / ankle / foot'],
+  'x-ray p.n.s. (sinuses)': ['p.n.s.', 'pns', 'x-ray p.n.s. (sinuses)'],
+  'x-ray k.u.b. abdomen': ['k.u.b. abdomen', 'kub', 'x-ray k.u.b. abdomen'],
+  'x-ray l.s. spine': ['l.s. spine', 'ls spine', 'x-ray l.s. spine'],
+  'x-ray skull / cervical / d.l. spine': ['skull', 'cervical', 'd.l. spine', 'x-ray skull / cervical / d.l. spine'],
+  'dental x-ray': ['dental', 'dental x-ray'],
+  'cbc (hb%, tlc, dlc, platelets) 5-part': ['cbc (hb%, tlc, dlc, platelets) 5 part', 'cbc', 'cbc (hb%, tlc, dlc, platelets) 5-part'],
+  'malaria (antigen & antibody)': ['malaria (antigen, antibody)', 'malaria', 'malaria (antigen & antibody)'],
+  'dengue (ns1ag, igg & igm)': ['dengue (ns1ag, igg & igm)', 'dengue'],
+  'widal test': ['widal', 'widal test'],
+  'typhidot': ['typhidot'],
+  'eosinophilia': ['eosinophilia'],
+  'crp (c-reactive protein)': ['crp', 'crp (c-reactive protein)'],
+  'esr': ['esr'],
+  'afb / mantoux test': ['afb', 'afb / mantoux test'],
+  'ecg (electrocardiogram)': ['ecg', 'ecg (electrocardiogram)'],
+  'lipid profile': ['lipid profile'],
+  'cholesterol': ['cholestrol', 'cholesterol'],
+  'trop-t (troponin t)': ['tropt', 'trop t', 'trop-t', 'trop-t (troponin t)'],
+  'trop-i (troponin i)': ['tropi', 'trop i', 'trop-i', 'trop-i (troponin i)'],
+  'lft (liver function test)': ['lft', 'lft (liver function test)'],
+  's-bilirubin / sgpt / sgot (each)': ['s-bilirubin', 'sgpt', 'sgot', 's-bilirubin / sgpt / sgot (each)'],
+  'hbsag': ['hbsag'],
+  'hcv': ['hcv'],
+  'kft (kidney function test)': ['kft', 'kft (kidney function test)'],
+  'serum creatinine / blood urea (each)': ['s.cretanine', 'serum creatinine', 'blood urea', 'serum creatinine / blood urea (each)'],
+  'urine routine & microscopy (r/m)': ['urine - r/m', 'urine r/m', 'urine routine & microscopy (r/m)'],
+  'hba1c (3-month sugar average)': ['hba1c', 'hba1c (3-month sugar average)'],
+  'fbs / rbs / ppbs blood sugar (each)': ['fbs', 'rbs', 'ppbs', 'fbs / rbs / ppbs blood sugar (each)'],
+  'thyroid profile (t3, t4, tsh)': ['t3, t4, tsh', 'thyroid profile (t3, t4, tsh)'],
+  'tsh': ['tsh'],
+  'free thyroid (ft3, ft4, tsh)': ['ft3, ft4, ftsh', 'ft3, ft4, tsh', 'free thyroid (ft3, ft4, tsh)'],
+  'vitamin d3': ['vit d3', 'vitamin d3'],
+  'ra factor (quantitative)': ['r.a. factor quantative', 'ra factor', 'ra factor (quantitative)'],
+  'hla-b27': ['hlab-27', 'hla-b27'],
+  'uric acid': ['uric acid'],
+  'serum calcium': ['s.ca', 'serum calcium'],
+  'complete health checkup package': ['complete health check up', 'complete health checkup package'],
+  'mini health checkup package': ['mini health check up', 'mini health checkup package'],
+  'pregnancy profile': ['pragnency profile', 'pregnancy profile'],
+  'torch igg / igm (each)': ['torch igg', 'torch igm', 'torch igg / igm (each)'],
+  'prolactin / lh / fsh (each)': ['serum prolaction', 'prolactin', 'lh', 'fsh', 'prolactin / lh / fsh (each)'],
+  'psa (prostate specific antigen)': ['psa', 'psa (prostate specific antigen)'],
+  'serum amylase / lipase (each)': ['s.amytlase', 's.amylase', 's.lipase', 'serum amylase / lipase (each)'],
+  'blood group': ['b.group', 'blood group'],
+};
+
+function normServiceKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normLooseKey(name) {
+  return normServiceKey(name).replace(/[^a-z0-9]/g, '');
+}
+
+async function sha256Bytes(value) {
+  const data = new TextEncoder().encode(String(value ?? ''));
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+}
+
+async function sameSecret(provided, expected) {
+  if (!expected) return false;
+  const [a, b] = await Promise.all([sha256Bytes(provided || ''), sha256Bytes(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+export function syncWebsiteCatalogFromClinic(baseCatalog, payload) {
+  const cloned = JSON.parse(JSON.stringify(baseCatalog || {}));
+  const updatedItems = [];
+
+  if (payload && payload.consultancyFee !== undefined) {
+    const nextFee = Math.round(Number(payload.consultancyFee));
+    if (Number.isFinite(nextFee) && nextFee > 0 && cloned.consultancy) {
+      const oldFee = Number(cloned.consultancy.fee) || 0;
+      if (oldFee !== nextFee) {
+        updatedItems.push({ name: cloned.consultancy.label || 'Physician Consultancy', oldPrice: oldFee, newPrice: nextFee });
+      }
+      cloned.consultancy.fee = nextFee;
+    }
+  }
+
+  // Index clinic items by exact normalized name & loose alphanumeric key,
+  // skipping malformed CSV split fragments or unpriced/placeholder items.
+  const exactMap = new Map();
+  const looseMap = new Map();
+  const byCategoryAndName = new Map();
+  const clinicCategories = Array.isArray(payload?.categories) ? payload.categories : [];
+  for (const cat of clinicCategories) {
+    const catLabel = normServiceKey(cat?.label || '');
+    if (catLabel === 'new category') continue;
+    const items = Array.isArray(cat?.items) ? cat.items : [];
+    for (const entry of items) {
+      const rawName = Array.isArray(entry) ? entry[0] : entry?.name;
+      const rawPrice = Array.isArray(entry) ? entry[1] : entry?.price;
+      const price = Math.round(Number(rawPrice));
+      const cleanName = String(rawName || '').replace(/\s+/g, ' ').trim();
+      if (!cleanName || /^new test$/i.test(cleanName)) continue;
+      if (!Number.isFinite(price) || price <= 0) continue;
+      // Ignore legacy clinic "Other" duplicates that conflict with specialized panels
+      const isArtifactOther = catLabel === 'other' && ['cbc (hb%', 'tlc', 'dlc', 'platelets) 5 part', 'malaria (antigen', 'antibody)', 't3', 't4', 'dengue (ns1ag', 'igg & igm)'].includes(cleanName.toLowerCase());
+      if (isArtifactOther) continue;
+
+      const kExact = normServiceKey(cleanName);
+      const kLoose = normLooseKey(cleanName);
+      if (!exactMap.has(kExact)) exactMap.set(kExact, price);
+      if (!looseMap.has(kLoose)) looseMap.set(kLoose, price);
+      byCategoryAndName.set(`${catLabel}::${kExact}`, price);
+    }
+  }
+
+  const lookupClinicPrice = (websiteCatId, websiteItemName) => {
+    const key = normServiceKey(websiteItemName);
+    const aliases = CLINIC_PRICE_ALIASES[key] || [key];
+    // For Ultrasound "Thyroid Ultrasound", prefer Ultrasound->Thyroid before blood Thyroid
+    if (websiteCatId === 'ultrasound' && key === 'thyroid ultrasound') {
+      const u = byCategoryAndName.get('ultrasound::thyroid');
+      if (Number.isFinite(u)) return u;
+    }
+    for (const alias of aliases) {
+      if (websiteCatId === 'ultrasound' && alias === 'thyroid') {
+        const u = byCategoryAndName.get('ultrasound::thyroid');
+        if (Number.isFinite(u)) return u;
+        continue;
+      }
+      if (exactMap.has(alias)) return exactMap.get(alias);
+      const loose = normLooseKey(alias);
+      if (looseMap.has(loose)) return looseMap.get(loose);
+    }
+    return null;
+  };
+
+  for (const cat of (cloned.categories || [])) {
+    for (const item of (cat.items || [])) {
+      const matched = lookupClinicPrice(cat.id, item.name);
+      if (matched !== null && matched !== Number(item.price)) {
+        updatedItems.push({ name: item.name, oldPrice: Number(item.price), newPrice: matched });
+        item.price = matched;
+      }
+    }
+  }
+
+  cloned.syncedAt = new Date().toISOString();
+  cloned.sourceUpdatedAt = payload?.updatedAt || cloned.syncedAt;
+  return { catalog: cloned, updatedItems };
+}
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -318,6 +480,80 @@ async function handleContact(request, env) {
   }
 }
 
+async function loadStaticCatalog(request, env) {
+  if (!env.ASSETS) return null;
+  const assetReq = new Request(new URL('/data/services.json', request.url), { method: 'GET' });
+  const assetRes = await env.ASSETS.fetch(assetReq);
+  if (!assetRes.ok) return null;
+  return assetRes.json().catch(() => null);
+}
+
+async function handleGetServicesJson(request, env) {
+  if (env.WEBSITE_KV) {
+    const stored = await env.WEBSITE_KV.get(KV_SERVICES_KEY, 'json').catch(() => null);
+    if (stored && Array.isArray(stored.categories)) {
+      return jsonResponse(stored, 200);
+    }
+  }
+  const fallback = await loadStaticCatalog(request, env);
+  if (fallback) {
+    return jsonResponse(fallback, 200);
+  }
+  return jsonResponse({ ok: false, error: 'Service catalog unavailable' }, 404);
+}
+
+async function handleSyncPrices(request, env) {
+  if (!env.CLINIC_WEBSITE_SYNC_SECRET) {
+    return jsonResponse({ ok: false, error: 'Website sync secret is not configured.' }, 503);
+  }
+  const provided = request.headers.get('x-clinic-sync-key') || '';
+  if (!(await sameSecret(provided, env.CLINIC_WEBSITE_SYNC_SECRET))) {
+    return jsonResponse({ ok: false, error: 'Unauthorized price sync request.' }, 401);
+  }
+
+  const contentLength = Number(request.headers.get('content-length') || 0);
+  if (contentLength > MAX_SYNC_BODY_BYTES) {
+    return jsonResponse({ ok: false, error: 'Sync payload too large.' }, 413);
+  }
+
+  let body;
+  try {
+    const rawText = await request.text();
+    if (rawText.length > MAX_SYNC_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: 'Sync payload too large.' }, 413);
+    }
+    body = JSON.parse(rawText);
+  } catch {
+    return jsonResponse({ ok: false, error: 'Invalid JSON payload.' }, 400);
+  }
+
+  let baseCatalog = env.WEBSITE_KV ? await env.WEBSITE_KV.get(KV_SERVICES_KEY, 'json').catch(() => null) : null;
+  if (!baseCatalog) baseCatalog = await loadStaticCatalog(request, env);
+  if (!baseCatalog) {
+    return jsonResponse({ ok: false, error: 'Base catalog not found.' }, 500);
+  }
+
+  const { catalog, updatedItems } = syncWebsiteCatalogFromClinic(baseCatalog, body);
+  if (env.WEBSITE_KV) {
+    await env.WEBSITE_KV.put(KV_SERVICES_KEY, JSON.stringify(catalog));
+  }
+
+  console.log(JSON.stringify({
+    level: 'info',
+    message: 'Synced website prices from clinic',
+    updatedCount: updatedItems.length,
+    consultancyFee: catalog?.consultancy?.fee || null,
+  }));
+
+  return jsonResponse({
+    ok: true,
+    consultancyFee: catalog?.consultancy?.fee || null,
+    updatedCount: updatedItems.length,
+    updatedItems,
+    syncedAt: catalog.syncedAt,
+  }, 200);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -327,7 +563,22 @@ export default {
         ok: true,
         service: 'drpravinagarwal-website',
         emailConfigured: Boolean(env.RESEND_API_KEY),
+        syncConfigured: Boolean(env.CLINIC_WEBSITE_SYNC_SECRET && env.WEBSITE_KV),
       });
+    }
+
+    if (url.pathname === '/data/services.json') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+      }
+      return handleGetServicesJson(request, env);
+    }
+
+    if (url.pathname === '/api/sync-prices') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+      }
+      return handleSyncPrices(request, env);
     }
 
     if (url.pathname === '/api/contact') {

@@ -8,8 +8,14 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/data/services.json"]
   },
+  "kv_namespaces": [
+    {
+      "binding": "WEBSITE_KV",
+      "id": "7f8488dc2d1f40b2ae53c9f3cd3cbc45"
+    }
+  ],
   "vars": {
     "FROM_EMAIL": "form@drpravinagarwal.in",
     "TO_EMAIL": "agarwaldrpravin@gmail.com",

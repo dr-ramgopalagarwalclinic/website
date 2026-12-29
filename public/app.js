@@ -268,15 +268,32 @@
     });
   }
 
-  if (overviewRoot || gridRoot) {
+  const liveFeeEls = Array.from(document.querySelectorAll('[data-live-consult-fee]'));
+  const liveOptEl = document.querySelector('[data-live-consult-option]');
+
+  function applyConsultancyFeeUI(data) {
+    const fee = Number(data && data.consultancy && data.consultancy.fee);
+    if (!Number.isFinite(fee) || fee <= 0) return;
+    const formatted = `Rs. ${fee.toLocaleString('en-IN')}`;
+    liveFeeEls.forEach((el) => {
+      el.textContent = formatted;
+    });
+    if (liveOptEl) {
+      liveOptEl.value = `Physician Consultation (${formatted})`;
+      liveOptEl.textContent = `Physician Consultation: Dr. Pravin Kumar Agarwal (${formatted})`;
+    }
+  }
+
+  if (overviewRoot || gridRoot || liveFeeEls.length || liveOptEl) {
     const initialCategory = new URLSearchParams(window.location.search).get('category');
-    fetch('/data/services.json')
+    fetch('/data/services.json', { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load service catalog');
         return res.json();
       })
       .then((data) => {
         catalogData = data;
+        applyConsultancyFeeUI(data);
         if (overviewRoot) {
           renderCategoryOverview(data);
         }

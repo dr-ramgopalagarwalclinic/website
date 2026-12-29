@@ -17,4 +17,4 @@
   Cache-Control: public, max-age=604800
 
 /data/services.json
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-store, max-age=0

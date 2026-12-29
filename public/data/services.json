@@ -1,7 +1,7 @@
 {
   "consultancy": {
     "label": "Physician Consultancy",
-    "fee": 300,
+    "fee": 400,
     "description": "Direct clinical evaluation and treatment planning by Dr. Pravin Kumar Agarwal (M.D. Physician)."
   },
   "categories": [
@@ -13,8 +13,8 @@
       "items": [
         { "name": "Ultrasound Abdomen", "price": 850 },
         { "name": "Pregnancy Ultrasound", "price": 850 },
-        { "name": "Abdomen + Pregnancy Scan", "price": 1300 },
-        { "name": "Scrotal (Testis) Ultrasound", "price": 1000 },
+        { "name": "Abdomen + Pregnancy Scan", "price": 1400 },
+        { "name": "Scrotal (Testis) Ultrasound", "price": 1200 },
         { "name": "Thyroid Ultrasound", "price": 1200 },
         { "name": "Antenatal / NT-NB Scan", "price": 1200 }
       ]
@@ -61,8 +61,8 @@
         { "name": "ECG (Electrocardiogram)", "price": 400 },
         { "name": "Lipid Profile", "price": 400 },
         { "name": "Cholesterol", "price": 100 },
-        { "name": "Trop-T (Troponin T)", "price": 500 },
-        { "name": "Trop-I (Troponin I)", "price": 500 }
+        { "name": "Trop-T (Troponin T)", "price": 1200 },
+        { "name": "Trop-I (Troponin I)", "price": 900 }
       ]
     },
     {
@@ -71,7 +71,7 @@
       "badge": "Pathology",
       "summary": "Comprehensive hepatic (LFT / Pelia) and renal (KFT) function panels.",
       "items": [
-        { "name": "LFT (Liver Function Test)", "price": 450 },
+        { "name": "LFT (Liver Function Test)", "price": 400 },
         { "name": "S-Bilirubin / SGPT / SGOT (each)", "price": 100 },
         { "name": "HBsAg", "price": 100 },
         { "name": "HCV", "price": 450 },
@@ -112,7 +112,7 @@
       "badge": "Packages",
       "summary": "Preventive full-body checkups, antenatal panels, and specialized screening.",
       "items": [
-        { "name": "Complete Health Checkup Package", "price": 2500 },
+        { "name": "Complete Health Checkup Package", "price": 2400 },
         { "name": "Mini Health Checkup Package", "price": 1700 },
         { "name": "Pregnancy Profile", "price": 550 },
         { "name": "TORCH IgG / IgM (each)", "price": 950 },

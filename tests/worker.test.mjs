@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { validateContactInput, buildEmailPayload, escapeHtml } from '../src/worker.js';
+import { readFileSync } from 'node:fs';
+import worker, { validateContactInput, buildEmailPayload, escapeHtml, syncWebsiteCatalogFromClinic } from '../src/worker.js';
 
 test('escapeHtml neutralizes XSS characters', () => {
   const escaped = escapeHtml('<script>alert("x") & \'y\'</script>');
@@ -82,4 +83,77 @@ test('POST /api/contact validates and rejects non-POST methods', async () => {
   assert.equal(badInput.status, 400);
   const data = await badInput.json();
   assert.equal(data.ok, false);
+});
+
+test('POST /api/sync-prices authenticates clinic request, updates KV prices and consultancy fee, and serves live /data/services.json', async () => {
+  const staticCatalogText = readFileSync(new URL('../public/data/services.json', import.meta.url), 'utf8');
+  const kvStore = new Map();
+  const env = {
+    CLINIC_WEBSITE_SYNC_SECRET: 'test-sync-secret',
+    WEBSITE_KV: {
+      async get(key, type) {
+        const val = kvStore.get(key) ?? null;
+        if (val === null) return null;
+        return type === 'json' ? JSON.parse(val) : val;
+      },
+      async put(key, val) {
+        kvStore.set(key, String(val));
+      },
+    },
+    ASSETS: {
+      async fetch() {
+        return new Response(staticCatalogText, { headers: { 'Content-Type': 'application/json' } });
+      },
+    },
+  };
+
+  // Unauthorized request rejected
+  const unauthRes = await worker.fetch(
+    new Request('https://drpravinagarwal.in/api/sync-prices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Clinic-Sync-Key': 'wrong-key' },
+      body: JSON.stringify({ consultancyFee: 450, categories: [] }),
+    }),
+    env,
+  );
+  assert.equal(unauthRes.status, 401);
+
+  // Authorized request from clinic updates consultancy + test prices (including aliases & combo tests)
+  const syncRes = await worker.fetch(
+    new Request('https://drpravinagarwal.in/api/sync-prices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Clinic-Sync-Key': 'test-sync-secret' },
+      body: JSON.stringify({
+        consultancyFee: 450,
+        categories: [
+          { label: 'Ultrasound', items: [['Abdomen', 950], ['Thyroid', 1350]] },
+          { label: 'Fever Related', items: [['Widal', 80], ['CBC (Hb%, TLC, DLC, Platelets) 5 Part', 250]] },
+          { label: 'Heart Related', items: [['ECG', 500], ['TropT', 1100]] },
+          { label: 'Thyroid Related', items: [['TSH', 250]] },
+        ],
+      }),
+    }),
+    env,
+  );
+  assert.equal(syncRes.status, 200);
+  const syncJson = await syncRes.json();
+  assert.equal(syncJson.ok, true);
+  assert.equal(syncJson.consultancyFee, 450);
+  assert.ok(syncJson.updatedCount >= 6);
+
+  // Live /data/services.json serves KV-synced prices with no-store
+  const svcRes = await worker.fetch(new Request('https://drpravinagarwal.in/data/services.json'), env);
+  assert.equal(svcRes.status, 200);
+  assert.match(svcRes.headers.get('cache-control') || '', /no-store/);
+  const live = await svcRes.json();
+  assert.equal(live.consultancy.fee, 450);
+  const usg = live.categories.find((c) => c.id === 'ultrasound');
+  assert.equal(usg.items.find((i) => i.name === 'Ultrasound Abdomen').price, 950);
+  assert.equal(usg.items.find((i) => i.name === 'Thyroid Ultrasound').price, 1350);
+  const fever = live.categories.find((c) => c.id === 'fever');
+  assert.equal(fever.items.find((i) => i.name === 'Widal Test').price, 80);
+  assert.equal(fever.items.find((i) => i.name === 'CBC (Hb%, TLC, DLC, Platelets) 5-Part').price, 250);
+  const heart = live.categories.find((c) => c.id === 'heart');
+  assert.equal(heart.items.find((i) => i.name === 'ECG (Electrocardiogram)').price, 500);
+  assert.equal(heart.items.find((i) => i.name === 'Trop-T (Troponin T)').price, 1100);
 });
