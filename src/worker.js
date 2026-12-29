@@ -112,7 +112,7 @@ export function buildEmailPayload(data, env = {}) {
     hour12: true,
   });
 
-  const subject = `Clinic Inquiry: ${data.name} — ${data.service}`;
+  const subject = `Clinic Inquiry: ${data.name} (${data.service})`;
 
   const rows = [
     ['Patient / Visitor Name', data.name],
@@ -143,7 +143,7 @@ export function buildEmailPayload(data, env = {}) {
 <body style="margin:0;padding:24px;background:#f4faff;font-family:'DM Sans',Arial,sans-serif;color:#001a29;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #dce1e9;border-radius:16px;overflow:hidden;">
     <div style="background:#002134;color:#ffffff;padding:24px 28px;">
-      <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#8cc8ff;font-weight:700;">Dr. Ramgopal Agarwal Diagnostic Clinic · ESTD. 1965</div>
+      <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#8cc8ff;font-weight:700;">Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)</div>
       <h1 style="margin:8px 0 4px;font-size:22px;line-height:1.3;color:#ffffff;">New Appointment &amp; Inquiry</h1>
       <p style="margin:0;font-size:14px;color:#dce1e9;">Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography)</p>
     </div>
@@ -157,14 +157,14 @@ export function buildEmailPayload(data, env = {}) {
       </div>
     </div>
     <div style="padding:16px 28px;background:#f4faff;border-top:1px solid #dce1e9;font-size:12px;color:#626b6d;">
-      Sent via <strong>drpravinagarwal.in</strong> (${escapeHtml(fromEmail)}) · Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Shikohabad, UP 283135
+      Sent via <strong>drpravinagarwal.in</strong> (${escapeHtml(fromEmail)}) | Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Shikohabad, UP 283135
     </div>
   </div>
 </body>
 </html>`;
 
   const text = [
-    'New Appointment & Inquiry — Dr. Ramgopal Agarwal Diagnostic Clinic (ESTD. 1965)',
+    'New Appointment & Inquiry: Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)',
     '----------------------------------------------------------------------',
     ...rows.map(([label, val]) => `${label}: ${val}`),
     '',
@@ -328,6 +328,16 @@ export default {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
       }
       return handleContact(request, env);
+    }
+
+    if (url.pathname === '/privacy-policy') {
+      const targetUrl = new URL('/privacy-policy.html', url.origin);
+      if (env.ASSETS) return env.ASSETS.fetch(new Request(targetUrl, request));
+    }
+
+    if (url.pathname === '/terms-and-conditions') {
+      const targetUrl = new URL('/terms-and-conditions.html', url.origin);
+      if (env.ASSETS) return env.ASSETS.fetch(new Request(targetUrl, request));
     }
 
     if (env.ASSETS) {

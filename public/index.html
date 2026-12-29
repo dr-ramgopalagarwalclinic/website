@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Pravin Kumar Agarwal | Dr. Ramgopal Agarwal Diagnostic Clinic, Shikohabad (ESTD. 1965)</title>
-  <meta name="description" content="Official website of Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography) at Dr. Ramgopal Agarwal Diagnostic Clinic, ESTD. 1965, Katra Bazar, Shikohabad. Ultrasound, Digital X-Ray, ECG, Pathology & Physician Consultation." />
+  <title>Dr. Pravin Kumar Agarwal | Physician, Ultrasound &amp; Digital X-Ray Clinic, Shikohabad</title>
+  <meta name="description" content="Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography) at Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965), Katra Bazar, Shikohabad. Ultrasound, Digital X-Ray, ECG, and blood tests." />
   <link rel="canonical" href="https://drpravinagarwal.in/" />
   <meta name="theme-color" content="#002134" />
   <meta property="og:title" content="Dr. Pravin Kumar Agarwal | Dr. Ramgopal Agarwal Diagnostic Clinic, Shikohabad" />
-  <meta property="og:description" content="Trusted physician consultation, ultrasonography, digital X-ray, ECG, and diagnostic pathology in Shikohabad since 1965." />
+  <meta property="og:description" content="Physician consultation, ultrasonography, digital X-ray, ECG, and diagnostic pathology lab in Katra Bazar, Shikohabad since 1965." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://drpravinagarwal.in/" />
+  <meta property="og:image" content="https://drpravinagarwal.in/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Dr. Pravin Kumar Agarwal | Dr. Ramgopal Agarwal Diagnostic Clinic, Shikohabad" />
+  <meta name="twitter:description" content="Physician consultation, ultrasound, digital X-ray, ECG, and pathology in Shikohabad since 1965." />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -19,37 +26,96 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "Dr. Ramgopal Agarwal Diagnostic Clinic",
-    "alternateName": "Dr. Ramgopal Agarwal Ultrasound and Digital X-Ray Clinic",
-    "url": "https://drpravinagarwal.in/",
-    "logo": "https://drpravinagarwal.in/logo.png",
-    "foundingDate": "1965",
-    "telephone": "+91-9058985577",
-    "email": "agarwaldrpravin@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Bara Bazar",
-      "addressLocality": "Shikohabad",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "283135",
-      "addressCountry": "IN"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "09:00",
-        "closes": "20:00"
+        "@type": "MedicalClinic",
+        "@id": "https://drpravinagarwal.in/#clinic",
+        "name": "Dr. Ramgopal Agarwal Diagnostic Clinic",
+        "alternateName": "Dr. Ramgopal Agarwal Ultrasound and Digital X-Ray Clinic",
+        "url": "https://drpravinagarwal.in/",
+        "logo": "https://drpravinagarwal.in/logo.png",
+        "image": "https://drpravinagarwal.in/logo.png",
+        "foundingDate": "1965",
+        "telephone": "+91-9058985577",
+        "email": "agarwaldrpravin@gmail.com",
+        "priceRange": "Rs. 50 to Rs. 2500",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Bara Bazar",
+          "addressLocality": "Shikohabad",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "283135",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "09:00",
+            "closes": "20:00"
+          }
+        ],
+        "medicalSpecialty": ["PrimaryCare", "DiagnosticRadiology", "Ultrasonography"],
+        "physician": {
+          "@type": "Physician",
+          "@id": "https://drpravinagarwal.in/#physician",
+          "name": "Dr. Pravin Kumar Agarwal",
+          "description": "M.D. Physician, PG in Ultrasonography",
+          "medicalSpecialty": ["PrimaryCare", "Ultrasonography"],
+          "worksFor": { "@id": "https://drpravinagarwal.in/#clinic" }
+        },
+        "hasMap": "https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRifBTIHCAQQIRiPAjIHCAUQIRiPAjIHCAYQIRiPAtIBCDc5ODJqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXsiHEs-SnQ5MeTA6YV1g53q&daddr=Katra+Bazar,+5+manjila,+1919,+near+chote+halwai,+Shikohabad,+Uttar+Pradesh+283135",
+        "sameAs": [
+          "https://share.google/PxCRH2GLF7Fx5Wew7",
+          "https://www.justdial.com/Shikohabad/Drramgopal-Agarwal-ultrasound-and-imaging-clinic-Bara-Bazar-Shikohabad/9999P5612-5612-201103220023-N9X7_BZDET"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the clinic timings and working days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The clinic operates Monday to Sunday from 9:00 AM to 8:00 PM. For Sunday or festival days, patients are advised to call +91 90589 85577 or +91 89238 35003 before visiting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Dr. Ramgopal Agarwal Diagnostic Clinic located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We are located at Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Bara Bazar, Shikohabad, Uttar Pradesh 283135."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I prepare for an Abdomen or Pregnancy Ultrasound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For an upper abdomen ultrasound, 6 to 8 hours of fasting is usually helpful. For lower abdomen or early pregnancy scans, a comfortably full bladder helps improve image clarity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Digital X-Ray, ECG, and Blood Tests available in-house?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Ultrasonography, Digital X-Ray, ECG, and pathology blood tests including 5-part CBC, Dengue, Malaria, LFT, KFT, Thyroid, HbA1c, and Lipid Profile are available at the clinic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book an appointment with Dr. Pravin Kumar Agarwal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Walk-in patients are welcome during clinic hours, and you can also call +91 90589 85577 or submit the appointment request form on drpravinagarwal.in."
+            }
+          }
+        ]
       }
-    ],
-    "medicalSpecialty": ["PrimaryCare", "DiagnosticRadiology", "Ultrasonography"],
-    "physician": {
-      "@type": "Physician",
-      "name": "Dr. Pravin Kumar Agarwal",
-      "description": "M.D. Physician, PG in Ultrasonography"
-    },
-    "hasMap": "https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRifBTIHCAQQIRiPAjIHCAUQIRiPAjIHCAYQIRiPAtIBCDc5ODJqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXsiHEs-SnQ5MeTA6YV1g53q&daddr=Katra+Bazar,+5+manjila,+1919,+near+chote+halwai,+Shikohabad,+Uttar+Pradesh+283135"
+    ]
   }
   </script>
 </head>
@@ -60,11 +126,11 @@
   <div class="topbar" role="region" aria-label="Clinic quick contact bar">
     <div class="container topbar__inner">
       <div class="topbar__items">
-        <span class="topbar__item">Dr. Ramgopal Agarwal Diagnostic Clinic · <strong>ESTD. 1965</strong></span>
-        <span class="topbar__item">Katra Bazar, Near Chote Halwai, Shikohabad (UP)</span>
+        <span class="topbar__item">Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)</span>
+        <span class="topbar__item">Katra Bazar, Near Chote Halwai, Shikohabad, UP</span>
       </div>
       <div class="topbar__items">
-        <span class="topbar__item">Hours: Mon–Sun, 9:00 AM – 8:00 PM</span>
+        <span class="topbar__item">Hours: Mon to Sun, 9:00 AM to 8:00 PM</span>
         <span class="topbar__item">Call: <a href="tel:+919058985577">+91 90589 85577</a> / <a href="tel:+918923835003">+91 89238 35003</a></span>
       </div>
     </div>
@@ -77,7 +143,7 @@
         <img class="brand__logo" src="/logo.png" alt="Dr. Ramgopal Agarwal Diagnostic Clinic logo" width="48" height="48" />
         <span class="brand__text">
           <span class="brand__name"><span>Dr. Pravin</span> Agarwal</span>
-          <span class="brand__sub">Dr. Ramgopal Agarwal Clinic · Shikohabad</span>
+          <span class="brand__sub">Dr. Ramgopal Agarwal Clinic, Shikohabad</span>
         </span>
       </a>
 
@@ -86,15 +152,18 @@
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#facilities">Facilities</a></li>
           <li><a class="nav-link" href="#services">Tests &amp; Fees</a></li>
-          <li><a class="nav-link" href="#testimonials">Patient Stories</a></li>
+          <li><a class="nav-link" href="#reviews">Verified Profiles</a></li>
           <li><a class="nav-link" href="#faq">FAQ</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone" href="tel:+919058985577" aria-label="Call clinic at 9058985577">
-          <span aria-hidden="true">&#9742;</span> +91 90589 85577
+        <a class="header-phone" href="tel:+919058985577" aria-label="Call clinic at +91 90589 85577">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          +91 90589 85577
         </a>
         <a class="btn btn--primary" href="#contact">Book Visit</a>
       </div>
@@ -121,7 +190,7 @@
           <li><a class="mobile-drawer__link" href="#about">About Dr. Pravin Agarwal</a></li>
           <li><a class="mobile-drawer__link" href="#facilities">Medical Facilities</a></li>
           <li><a class="mobile-drawer__link" href="#services">Diagnostic Tests &amp; Fees</a></li>
-          <li><a class="mobile-drawer__link" href="#testimonials">Patient Stories</a></li>
+          <li><a class="mobile-drawer__link" href="#reviews">Verified Profiles</a></li>
           <li><a class="mobile-drawer__link" href="#faq">Frequently Asked Questions</a></li>
           <li><a class="mobile-drawer__link" href="#contact">Contact &amp; Location</a></li>
         </ul>
@@ -135,12 +204,12 @@
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container hero__grid">
         <div>
-          <div class="hero__badge">ESTD. 1965 · Shikohabad’s Trusted Diagnostic &amp; Physician Center</div>
+          <div class="hero__badge">Est. 1965 | Katra Bazar, Shikohabad</div>
           <h1 class="hero__title" id="hero-heading">
-            Accurate Diagnosis &amp; Compassionate Care with <span>Dr. Pravin Kumar Agarwal</span>
+            <span>Dr. Pravin Kumar Agarwal:</span> Physician &amp; Ultrasound Specialist in Shikohabad
           </h1>
           <p class="hero__subtitle">
-            Continuing the healthcare legacy of <strong>Dr. Ramgopal Agarwal Diagnostic Clinic</strong> in Katra Bazar, Shikohabad — combining experienced physician consultation with ultrasonography, digital X-ray, ECG, and comprehensive pathology testing under one roof.
+            Dr. Ramgopal Agarwal Diagnostic Clinic provides in-house Physician Consultation, Ultrasonography, Digital X-Ray, ECG, and Blood Pathology testing at Katra Bazar, Shikohabad.
           </p>
 
           <div class="hero__credentials">
@@ -150,30 +219,30 @@
             </div>
             <div class="credential-pill">
               <div class="credential-pill__title">Dr. Ramgopal Agarwal Clinic</div>
-              <div class="credential-pill__sub">Serving Shikohabad &amp; Firozabad Since 1965</div>
+              <div class="credential-pill__sub">Diagnostic &amp; Imaging Center Since 1965</div>
             </div>
           </div>
 
           <div class="hero__cta-row">
-            <a class="btn btn--primary" href="#contact">Book Consultation / Scan</a>
+            <a class="btn btn--primary" href="#contact">Book Consultation or Scan</a>
             <a class="btn btn--ghost-light" href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRifBTIHCAQQIRiPAjIHCAUQIRiPAjIHCAYQIRiPAtIBCDc5ODJqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXsiHEs-SnQ5MeTA6YV1g53q&daddr=Katra+Bazar,+5+manjila,+1919,+near+chote+halwai,+Shikohabad,+Uttar+Pradesh+283135" target="_blank" rel="noopener noreferrer">
               Directions on Google Maps
             </a>
           </div>
 
           <div class="hero__meta-row">
-            <span class="hero__meta-item"><strong>Timings:</strong> 9:00 AM – 8:00 PM (All 7 Days)</span>
-            <span class="hero__meta-item"><strong>Helpline:</strong> +91 90589 85577 · +91 89238 35003</span>
+            <span class="hero__meta-item"><strong>Timings:</strong> Monday to Sunday, 9:00 AM to 8:00 PM</span>
+            <span class="hero__meta-item"><strong>Helpline:</strong> +91 90589 85577 / +91 89238 35003</span>
           </div>
         </div>
 
         <!-- Hero Quick Callback Card -->
         <aside class="hero-card" aria-labelledby="hero-form-title">
           <div class="hero-card__head">
-            <img class="hero-card__logo" src="/logo.png" alt="" width="52" height="52" />
+            <img class="hero-card__logo" src="/logo.png" alt="Clinic Emblem" width="52" height="52" />
             <div>
-              <h2 class="hero-card__title" id="hero-form-title">Have Questions? Get in Touch!</h2>
-              <p class="hero-card__sub">Request an ultrasound slot, test booking, or physician visit.</p>
+              <h2 class="hero-card__title" id="hero-form-title">Request Appointment or Test</h2>
+              <p class="hero-card__sub">Direct inquiry to Dr. Ramgopal Agarwal Diagnostic Clinic.</p>
             </div>
           </div>
 
@@ -185,7 +254,7 @@
 
             <div class="field">
               <label class="field__label" for="hero-name">Full Name *</label>
-              <input class="field__control" id="hero-name" name="name" type="text" placeholder="e.g. Rajesh Kumar" required autocomplete="name" />
+              <input class="field__control" id="hero-name" name="name" type="text" placeholder="Enter your full name" required autocomplete="name" />
             </div>
 
             <div class="form-grid form-grid--two">
@@ -208,12 +277,14 @@
 
             <div class="field">
               <label class="field__label" for="hero-message">Symptoms or Inquiry</label>
-              <textarea class="field__control field__control--textarea" id="hero-message" name="message" placeholder="Mention test name, preferred slot, or symptoms..."></textarea>
+              <textarea class="field__control field__control--textarea" id="hero-message" name="message" placeholder="Mention test name, preferred slot, or question"></textarea>
             </div>
 
             <label class="checkbox-row">
               <input type="checkbox" name="consent" required />
-              <span>I agree to share my inquiry details with Dr. Ramgopal Agarwal Diagnostic Clinic so the team can contact me.</span>
+              <span>
+                I agree to the <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-and-conditions.html">Terms</a> so the clinic can respond to my inquiry.
+              </span>
             </label>
 
             <div class="form-status" role="status" aria-live="polite"></div>
@@ -224,24 +295,24 @@
       </div>
     </section>
 
-    <!-- Trust Metrics Strip -->
-    <section class="trust-strip" aria-label="Clinic highlights">
+    <!-- Trust Metrics Strip (Strict factual data only) -->
+    <section class="trust-strip" aria-label="Clinic overview">
       <div class="container trust-strip__grid">
         <div class="stat-card">
-          <div class="stat-card__value">Since 1965</div>
-          <div class="stat-card__label">60+ Years of Family Healthcare Legacy</div>
+          <div class="stat-card__value">Est. 1965</div>
+          <div class="stat-card__label">Dr. Ramgopal Agarwal Clinic Legacy</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__value">90+ Tests</div>
-          <div class="stat-card__label">Ultrasound, Digital X-Ray, ECG &amp; Pathology</div>
+          <div class="stat-card__value">53 Listed Tests</div>
+          <div class="stat-card__label">Across 8 Diagnostic Categories</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__value">Same-Day</div>
-          <div class="stat-card__label">Fast &amp; Clear Diagnostic Reporting</div>
+          <div class="stat-card__value">Rs. 300</div>
+          <div class="stat-card__label">Physician Consultation Fee</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__value">7 Days Open</div>
-          <div class="stat-card__label">9:00 AM – 8:00 PM at Katra Bazar</div>
+          <div class="stat-card__value">9 AM to 8 PM</div>
+          <div class="stat-card__label">Monday to Sunday, Katra Bazar</div>
         </div>
       </div>
     </section>
@@ -250,31 +321,31 @@
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
         <div class="about-copy">
-          <span class="eyebrow">About Our Clinic · ESTD. 1965</span>
-          <h2 class="section-title" id="about-heading">A Legacy of Honest Diagnosis &amp; Clinical Excellence in Shikohabad</h2>
+          <span class="eyebrow">About Our Clinic (Est. 1965)</span>
+          <h2 class="section-title" id="about-heading">Medical Care and Diagnostic Imaging in Shikohabad Since 1965</h2>
           <p>
-            Founded in 1965 as <strong>Dr. Ramgopal Agarwal Diagnostic Clinic</strong>, our center in Katra Bazar (Bara Bazar) has been a pillar of reliable medical care for families across Shikohabad, Firozabad, Jasrana, and nearby regions for over six decades.
+            Established in 1965, <strong>Dr. Ramgopal Agarwal Diagnostic Clinic</strong> in Katra Bazar (Bara Bazar) serves patients and referring doctors across Shikohabad, Firozabad, and nearby towns.
           </p>
           <p>
-            Today, <strong>Dr. Pravin Kumar Agarwal</strong> (<em>M.D. Physician, PG in Ultrasonography</em>) leads the practice with a patient-first philosophy: listen carefully to every symptom, perform precise in-house ultrasound, X-ray, ECG, or laboratory testing only when clinically needed, and explain every report in plain language.
+            <strong>Dr. Pravin Kumar Agarwal</strong> (<em>M.D. Physician, PG in Ultrasonography</em>) oversees clinical consultations and ultrasound imaging, ensuring diagnostic tests are matched to clinical findings and reports are explained clearly to every patient.
           </p>
 
           <div class="about-highlights">
             <div class="highlight-box">
-              <strong>Physician + Imaging Together</strong>
-              <span>Clinical consultation and diagnostic scans in one visit.</span>
+              <strong>Physician and Imaging Under One Roof</strong>
+              <span>Clinical consultation, ultrasound, X-ray, ECG, and blood lab in one location.</span>
             </div>
             <div class="highlight-box">
-              <strong>Transparent Pricing</strong>
-              <span>Clear upfront fees across all 90+ pathology and imaging tests.</span>
+              <strong>Published Diagnostic Tariffs</strong>
+              <span>Standard test charges listed upfront in Indian Rupees (INR).</span>
             </div>
             <div class="highlight-box">
-              <strong>Trusted by Referring Doctors</strong>
-              <span>Preferred diagnostic partner for physicians and hospitals across Shikohabad.</span>
+              <strong>Referral Support</strong>
+              <span>Accepting walk-in patients and referrals from doctors across Shikohabad.</span>
             </div>
             <div class="highlight-box">
-              <strong>Central Market Location</strong>
-              <span>Easily accessible at 5 Manjila, 1919, Katra Bazar, Near Chote Halwai.</span>
+              <strong>Katra Bazar Landmark</strong>
+              <span>Located at 5 Manjila, 1919, Near Chote Halwai, Bara Bazar, Shikohabad.</span>
             </div>
           </div>
         </div>
@@ -284,32 +355,32 @@
             <img class="doctor-spotlight__badge-img" src="/logo.png" alt="Clinic Emblem" width="72" height="72" />
             <div>
               <h3 class="doctor-spotlight__title">Dr. Pravin Kumar Agarwal</h3>
-              <div class="doctor-spotlight__role">M.D. Physician · PG in Ultrasonography</div>
+              <div class="doctor-spotlight__role">M.D. Physician | PG in Ultrasonography</div>
             </div>
           </div>
           <p style="color: var(--color-text-on-dark-muted); font-size: var(--font-size-md);">
-            Dedicated to helping Shikohabad understand and manage acute fevers, abdominal &amp; pregnancy scans, diabetes, thyroid disorders, hypertension, and preventive health.
+            Clinical practice focused on fever evaluation, abdominal and pregnancy ultrasonography, diabetes and thyroid management, blood pressure care, and routine preventive diagnostics.
           </p>
           <div class="approach-list">
             <div class="approach-item">
               <span class="approach-item__num">01</span>
               <div>
-                <div class="approach-item__title">Detailed Clinical History First</div>
-                <div class="approach-item__desc">Every visit begins with careful symptom review rather than unnecessary guesswork.</div>
+                <div class="approach-item__title">Clinical History First</div>
+                <div class="approach-item__desc">Detailed symptom review before recommending imaging or blood investigations.</div>
               </div>
             </div>
             <div class="approach-item">
               <span class="approach-item__num">02</span>
               <div>
-                <div class="approach-item__title">Precision Imaging &amp; 5-Part Lab</div>
-                <div class="approach-item__desc">Ultrasound, Digital X-Ray, ECG, and calibrated blood testing handled in-house.</div>
+                <div class="approach-item__title">In-House Imaging and Lab</div>
+                <div class="approach-item__desc">Ultrasound, Digital X-Ray, ECG, and 5-part pathology testing performed on site.</div>
               </div>
             </div>
             <div class="approach-item">
               <span class="approach-item__num">03</span>
               <div>
-                <div class="approach-item__title">Clear Step-by-Step Guidance</div>
-                <div class="approach-item__desc">Patients and families leave knowing exact results, medicines, and follow-up timing.</div>
+                <div class="approach-item__title">Clear Report Explanation</div>
+                <div class="approach-item__desc">Patients receive clear test explanations, dosage guidance, and follow-up advice.</div>
               </div>
             </div>
           </div>
@@ -322,40 +393,40 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Our Facilities</span>
-          <h2 class="section-title" id="facilities-heading">Featured Medical &amp; Diagnostic Facilities</h2>
-          <p class="section-lead">Complete diagnostic imaging, cardiac screening, pathology testing, and physician care under a single roof.</p>
+          <h2 class="section-title" id="facilities-heading">Diagnostic and Clinical Facilities in Shikohabad</h2>
+          <p class="section-lead">Ultrasound imaging, digital radiography, cardiac screening, blood pathology, and physician consultation in one center.</p>
         </div>
 
         <div class="facilities-grid">
           <article class="facility-card">
             <span class="facility-card__num">01</span>
             <h3 class="facility-card__title">Ultrasonography (USG)</h3>
-            <p class="facility-card__desc">Abdomen, pregnancy, combined abdomen + pregnancy, thyroid, scrotal, and antenatal scans performed with PG-qualified precision.</p>
+            <p class="facility-card__desc">Abdomen, pregnancy, combined abdomen and pregnancy, thyroid, scrotal, and antenatal NT-NB scans performed by a PG-certified ultrasonologist.</p>
           </article>
           <article class="facility-card">
             <span class="facility-card__num">02</span>
             <h3 class="facility-card__title">Digital X-Ray</h3>
-            <p class="facility-card__desc">High-clarity digital radiography for chest, joints, skull, cervical/lumbar spine, K.U.B. abdomen, sinuses (P.N.S.), and dental imaging.</p>
+            <p class="facility-card__desc">Digital radiography for chest, limbs, joints, skull, cervical and lumbar spine, K.U.B. abdomen, sinuses (P.N.S.), and dental views.</p>
           </article>
           <article class="facility-card">
             <span class="facility-card__num">03</span>
             <h3 class="facility-card__title">Physician Consultation</h3>
-            <p class="facility-card__desc">Evidence-based medical evaluation by Dr. Pravin Kumar Agarwal (M.D. Physician) for fevers, diabetes, BP, liver, thyroid, and general health.</p>
+            <p class="facility-card__desc">Medical consultation with Dr. Pravin Kumar Agarwal (M.D. Physician) for fevers, infections, diabetes, hypertension, liver, kidney, and thyroid conditions.</p>
           </article>
           <article class="facility-card">
             <span class="facility-card__num">04</span>
-            <h3 class="facility-card__title">Pathology &amp; Blood Lab</h3>
-            <p class="facility-card__desc">5-part CBC, Dengue, Malaria, Typhidot, LFT, KFT, HbA1c, Thyroid (T3/T4/TSH), Vitamin D3, and preventive full health packages.</p>
+            <h3 class="facility-card__title">Pathology and Blood Lab</h3>
+            <p class="facility-card__desc">5-part CBC, Dengue, Malaria, Typhidot, LFT, KFT, HbA1c, Thyroid (T3, T4, TSH), Vitamin D3, and preventive health checkups.</p>
           </article>
           <article class="facility-card">
             <span class="facility-card__num">05</span>
-            <h3 class="facility-card__title">Cardiac &amp; ECG Screening</h3>
-            <p class="facility-card__desc">In-house Electrocardiogram (ECG), Lipid Profile, Cholesterol, and urgent Trop-T / Trop-I cardiac marker testing.</p>
+            <h3 class="facility-card__title">Cardiac and ECG Screening</h3>
+            <p class="facility-card__desc">In-house Electrocardiogram (ECG), Lipid Profile, Cholesterol, Troponin-T, and Troponin-I testing.</p>
           </article>
           <article class="facility-card">
             <span class="facility-card__num">06</span>
-            <h3 class="facility-card__title">Dispensing &amp; Guidance</h3>
-            <p class="facility-card__desc">Clear itemized billing, dosage guidance, and coordinated follow-up support so families do not have to run between centers.</p>
+            <h3 class="facility-card__title">Itemized Billing and Guidance</h3>
+            <p class="facility-card__desc">Printed itemized receipts, medicine dispensing support, and coordinated follow-up instructions.</p>
           </article>
         </div>
       </div>
@@ -365,10 +436,10 @@
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Services &amp; Transparent Tariff</span>
-          <h2 class="section-title" id="services-heading">Diagnostic Tests, Scans &amp; Consultation Fees</h2>
+          <span class="eyebrow">Services and Tariff List</span>
+          <h2 class="section-title" id="services-heading">Diagnostic Tests, Ultrasound, X-Ray and Consultation Fees</h2>
           <p class="section-lead">
-            Explore our complete diagnostic menu below. Physician consultation fee is <strong>Rs. 300</strong>. Filter by category or search any test name.
+            Physician consultation fee is <strong>Rs. 300</strong>. Filter by category or search any test below to check standard charges.
           </p>
         </div>
 
@@ -382,14 +453,14 @@
               id="service-search"
               class="field__control"
               type="search"
-              placeholder="Search e.g. Ultrasound, CBC, ECG, Thyroid..."
+              placeholder="Search e.g. Ultrasound, CBC, ECG, Thyroid"
               autocomplete="off"
             />
           </div>
         </div>
 
         <div class="services-grid" id="services-grid" aria-live="polite">
-          <!-- Populated cleanly from /data/services.json -->
+          <!-- Populated from /data/services.json -->
         </div>
       </div>
     </section>
@@ -398,66 +469,68 @@
     <section class="section section--dark" aria-labelledby="journey-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow--on-dark">Our Services</span>
-          <h2 class="section-title" id="journey-heading">Care at Every Step</h2>
-          <p class="section-lead">From first visit to diagnosis and long-term follow-up, everything is organized for patient comfort and clarity.</p>
+          <span class="eyebrow eyebrow--on-dark">Visit Process</span>
+          <h2 class="section-title" id="journey-heading">How Your Clinic Visit Works</h2>
+          <p class="section-lead">Simple registration, in-house testing, and clear physician guidance in one visit.</p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-card__num">Step 01</div>
-            <h3 class="step-card__title">Walk-In or Book Slot</h3>
-            <p class="step-card__desc">Call +91 90589 85577 or submit our online request form for ultrasound preparation instructions and priority timing.</p>
+            <h3 class="step-card__title">Walk In or Call Ahead</h3>
+            <p class="step-card__desc">Call +91 90589 85577 or use the online form for ultrasound preparation rules and available slot timings.</p>
           </article>
           <article class="step-card">
             <div class="step-card__num">Step 02</div>
-            <h3 class="step-card__title">Accurate Scan &amp; Lab Testing</h3>
-            <p class="step-card__desc">Undergo ultrasound, digital X-ray, ECG, or blood work in a hygienic, well-equipped clinic environment.</p>
+            <h3 class="step-card__title">Scan or Sample Collection</h3>
+            <p class="step-card__desc">Complete ultrasound, digital X-ray, ECG, or blood sample collection on site without visiting multiple centers.</p>
           </article>
           <article class="step-card">
             <div class="step-card__num">Step 03</div>
-            <h3 class="step-card__title">Clear Report &amp; Treatment Plan</h3>
-            <p class="step-card__desc">Receive timely reports with straightforward clinical explanations from Dr. Pravin Kumar Agarwal.</p>
+            <h3 class="step-card__title">Report and Consultation</h3>
+            <p class="step-card__desc">Collect your printed report or review results directly with Dr. Pravin Kumar Agarwal.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="section section--raised" id="testimonials" aria-labelledby="testimonials-heading">
+    <!-- Verified Profiles (Replaces fake testimonials with real external listings) -->
+    <section class="section section--raised" id="reviews" aria-labelledby="reviews-heading">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Patient Stories</span>
-          <h2 class="section-title" id="testimonials-heading">Trusted Across Generations in Shikohabad</h2>
-          <p class="section-lead">Families across Firozabad district rely on Dr. Ramgopal Agarwal Diagnostic Clinic for dependable reports and respectful physician guidance.</p>
+        <div class="section-header">
+          <span class="eyebrow">Verified Directory Listings</span>
+          <h2 class="section-title" id="reviews-heading">Read Verified Clinic Profiles and Patient Reviews</h2>
+          <p class="section-lead">
+            Rather than displaying unverified quotes, we link directly to our public listings on Google and Justdial where patients share feedback and verify directions.
+          </p>
         </div>
 
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “We have trusted Dr. Ramgopal Agarwal Clinic for years. Dr. Pravin Agarwal listens patiently, explains ultrasound findings clearly, and never recommends unnecessary tests.”
-            </p>
+        <div class="profiles-grid">
+          <article class="profile-card">
             <div>
-              <div class="testimonial-card__author">Rameshwar Gupta</div>
-              <div class="testimonial-card__tag">Shikohabad · Physician &amp; Ultrasound Visit</div>
+              <h3 class="profile-card__title">Google Business Profile</h3>
+              <p class="profile-card__desc">
+                View clinic photos, verified Shikohabad location details, hours, and real patient reviews directly on Google Search and Google Maps.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn--primary" href="https://share.google/PxCRH2GLF7Fx5Wew7" target="_blank" rel="noopener noreferrer">
+                Open Google Profile
+              </a>
             </div>
           </article>
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “Getting digital X-ray, blood tests, and consultation in one place saved us from traveling to another city. Transparent fees and fast reports on the same day.”
-            </p>
+
+          <article class="profile-card">
             <div>
-              <div class="testimonial-card__author">Sunita Devi</div>
-              <div class="testimonial-card__tag">Jasrana · Diagnostic &amp; X-Ray Care</div>
+              <h3 class="profile-card__title">Justdial Listing (Shikohabad)</h3>
+              <p class="profile-card__desc">
+                Check Dr. Ramgopal Agarwal Ultrasound and Imaging Clinic on Justdial for Bara Bazar, Shikohabad ratings and local listing details.
+              </p>
             </div>
-          </article>
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “Visited for pregnancy ultrasound and routine blood profile. The staff was courteous, waiting was minimal, and Dr. Pravin ji guided us through every detail calmly.”
-            </p>
             <div>
-              <div class="testimonial-card__author">Ankit Sharma</div>
-              <div class="testimonial-card__tag">Bara Bazar · Antenatal Scan &amp; Lab</div>
+              <a class="btn btn--secondary" href="https://www.justdial.com/Shikohabad/Drramgopal-Agarwal-ultrasound-and-imaging-clinic-Bara-Bazar-Shikohabad/9999P5612-5612-201103220023-N9X7_BZDET" target="_blank" rel="noopener noreferrer">
+                Open Justdial Profile
+              </a>
             </div>
           </article>
         </div>
@@ -468,9 +541,9 @@
     <section class="section" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header section-header--center">
-          <span class="eyebrow">FAQ’s</span>
-          <h2 class="section-title" id="faq-heading">Your Questions Answered</h2>
-          <p class="section-lead">Helpful information before your consultation, ultrasound, digital X-ray, or blood test visit.</p>
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title" id="faq-heading">Common Questions About Visits and Tests</h2>
+          <p class="section-lead">Practical information before your consultation, ultrasound, digital X-ray, or blood test.</p>
         </div>
 
         <div class="faq-list" id="faq-list">
@@ -480,7 +553,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
-              The clinic is generally open Monday through Sunday from 9:00 AM to 8:00 PM. For Sunday or festival days, we recommend calling +91 90589 85577 or +91 89238 35003 before visiting.
+              The clinic operates Monday to Sunday from 9:00 AM to 8:00 PM. For Sunday or festival days, patients are advised to call +91 90589 85577 or +91 89238 35003 before visiting.
             </div>
           </div>
 
@@ -490,7 +563,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
-              We are located at Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Bara Bazar, Shikohabad, Uttar Pradesh 283135. You can open exact directions using our Google Maps link in the Contact or Footer section.
+              We are located at Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Bara Bazar, Shikohabad, Uttar Pradesh 283135. You can open exact directions using the Google Maps link in the Contact or Footer section.
             </div>
           </div>
 
@@ -500,7 +573,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
-              For an upper abdomen ultrasound, 6–8 hours of fasting is usually helpful. For lower abdomen or early pregnancy scans, a comfortably full bladder (drinking 3–4 glasses of water 45 minutes before the scan) improves image clarity. Call us if you need specific instructions for your scan.
+              For an upper abdomen ultrasound, 6 to 8 hours of fasting is usually helpful. For lower abdomen or early pregnancy scans, a comfortably full bladder (drinking 3 to 4 glasses of water 45 minutes before the scan) improves image clarity. Call us if you need specific instructions for your scan.
             </div>
           </div>
 
@@ -510,7 +583,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              Yes. We offer Ultrasonography, Digital X-Ray, ECG, and 90+ pathology tests (including 5-part CBC, Dengue, Malaria, LFT, KFT, Thyroid, HbA1c, Lipid Profile, and Full Health Checkups) under one roof.
+              Yes. Ultrasonography, Digital X-Ray, ECG, and pathology blood tests including 5-part CBC, Dengue, Malaria, LFT, KFT, Thyroid, HbA1c, and Lipid Profile are available at the clinic.
             </div>
           </div>
 
@@ -520,7 +593,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
-              Walk-in patients are welcome during clinic hours, and you can also call +91 90589 85577 or submit the online appointment form on this page. Your request goes directly to the clinic team.
+              Walk-in patients are welcome during clinic hours, and you can also call +91 90589 85577 or submit the appointment request form on drpravinagarwal.in.
             </div>
           </div>
         </div>
@@ -531,9 +604,9 @@
     <section class="section section--raised" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Contact Us</span>
-          <h2 class="section-title" id="contact-heading">Get In Touch With Us Today</h2>
-          <p class="section-lead">Book a consultation, inquire about diagnostic test preparation, or get directions to our Katra Bazar clinic.</p>
+          <span class="eyebrow">Contact and Location</span>
+          <h2 class="section-title" id="contact-heading">Book a Visit or Reach Our Clinic</h2>
+          <p class="section-lead">Send an appointment inquiry, check ultrasound preparation, or open directions to Katra Bazar, Shikohabad.</p>
         </div>
 
         <div class="contact-grid">
@@ -541,12 +614,12 @@
             <h3>Dr. Ramgopal Agarwal Diagnostic Clinic</h3>
 
             <div class="info-block">
-              <div class="info-block__label">Lead Physician &amp; Ultrasonography</div>
+              <div class="info-block__label">Lead Physician and Ultrasonography</div>
               <div class="info-block__value">Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography)</div>
             </div>
 
             <div class="info-block">
-              <div class="info-block__label">Clinic Phone &amp; WhatsApp</div>
+              <div class="info-block__label">Clinic Phone and WhatsApp</div>
               <div class="info-block__value">
                 <a href="tel:+919058985577">+91 90589 85577</a><br />
                 <a href="tel:+918923835003">+91 89238 35003</a>
@@ -562,7 +635,7 @@
 
             <div class="info-block">
               <div class="info-block__label">Working Hours</div>
-              <div class="info-block__value">Monday – Sunday: 9:00 AM – 8:00 PM</div>
+              <div class="info-block__value">Monday to Sunday: 9:00 AM to 8:00 PM</div>
             </div>
 
             <div class="info-block">
@@ -585,7 +658,7 @@
           <div class="contact-form-card">
             <h3 style="font-size: var(--font-size-2xl); margin-bottom: 6px;">Book an Appointment or Test</h3>
             <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: 20px;">
-              All inquiries are delivered directly to Dr. Pravin Agarwal’s clinic email.
+              Submitted inquiries are delivered directly to our clinic email for confirmation.
             </p>
 
             <form class="form-grid js-contact-form" data-source="Main Contact Section" novalidate>
@@ -596,7 +669,7 @@
 
               <div class="form-grid form-grid--two">
                 <div class="field">
-                  <label class="field__label" for="contact-name">Patient / Visitor Name *</label>
+                  <label class="field__label" for="contact-name">Patient or Visitor Name *</label>
                   <input class="field__control" id="contact-name" name="name" type="text" placeholder="Enter full name" required autocomplete="name" />
                 </div>
                 <div class="field">
@@ -617,27 +690,29 @@
               </div>
 
               <div class="field">
-                <label class="field__label" for="contact-service">Consultation / Test Category</label>
+                <label class="field__label" for="contact-service">Consultation or Test Category</label>
                 <select class="field__control" id="contact-service" name="service">
-                  <option value="Physician Consultation (Rs. 300)">Physician Consultation — Dr. Pravin Kumar Agarwal</option>
-                  <option value="Ultrasound & Sonography">Ultrasound &amp; Sonography (Abdomen / Pregnancy / Thyroid)</option>
+                  <option value="Physician Consultation (Rs. 300)">Physician Consultation: Dr. Pravin Kumar Agarwal</option>
+                  <option value="Ultrasound and Sonography">Ultrasound and Sonography (Abdomen, Pregnancy, Thyroid)</option>
                   <option value="Digital X-Ray">Digital X-Ray</option>
-                  <option value="ECG & Cardiac Markers">ECG &amp; Cardiac Markers</option>
-                  <option value="Fever / Dengue / Typhoid Panel">Fever / Dengue / Typhoid Panel</option>
-                  <option value="Diabetes / Thyroid / Liver / Kidney Panel">Diabetes, Thyroid, Liver or Kidney Panel</option>
-                  <option value="Complete / Mini Health Checkup">Complete / Mini Health Checkup Package</option>
-                  <option value="General Inquiry">Other / General Inquiry</option>
+                  <option value="ECG and Cardiac Markers">ECG and Cardiac Markers</option>
+                  <option value="Fever, Dengue and Typhoid Panel">Fever, Dengue and Typhoid Panel</option>
+                  <option value="Diabetes, Thyroid, Liver or Kidney Panel">Diabetes, Thyroid, Liver or Kidney Panel</option>
+                  <option value="Complete or Mini Health Checkup">Complete or Mini Health Checkup Package</option>
+                  <option value="General Inquiry">Other or General Inquiry</option>
                 </select>
               </div>
 
               <div class="field">
                 <label class="field__label" for="contact-message">Notes or Questions</label>
-                <textarea class="field__control field__control--textarea" id="contact-message" name="message" placeholder="Share symptoms, prescribed test names, or preferred morning/evening slot..."></textarea>
+                <textarea class="field__control field__control--textarea" id="contact-message" name="message" placeholder="Share symptoms, prescribed test names, or preferred slot"></textarea>
               </div>
 
               <label class="checkbox-row">
                 <input type="checkbox" name="consent" required />
-                <span>I agree that my submitted contact details may be used by Dr. Ramgopal Agarwal Diagnostic Clinic to respond to my inquiry.</span>
+                <span>
+                  I agree to the <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-and-conditions.html">Terms and Conditions</a> for responding to my inquiry.
+                </span>
               </label>
 
               <div class="form-status" role="status" aria-live="polite"></div>
@@ -659,7 +734,7 @@
             <img src="/logo.png" alt="Clinic Logo" width="46" height="46" style="border-radius:50%;background:#fff;padding:2px;" />
             <div>
               <div style="color:#fff;font-weight:700;font-size:18px;">Dr. Pravin Kumar Agarwal</div>
-              <div style="font-size:12px;color:#7cc4ff;">Dr. Ramgopal Agarwal Diagnostic Clinic · ESTD. 1965</div>
+              <div style="font-size:12px;color:#7cc4ff;">Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)</div>
             </div>
           </div>
           <p style="font-size: var(--font-size-sm); line-height: 1.6;">
@@ -673,20 +748,22 @@
             <li><a href="#about">About Dr. Pravin Agarwal</a></li>
             <li><a href="#facilities">Medical Facilities</a></li>
             <li><a href="#services">Tests &amp; Fee List</a></li>
-            <li><a href="#testimonials">Patient Stories</a></li>
+            <li><a href="#reviews">Verified Profiles</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Book Appointment</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions.html">Terms and Conditions</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-title">Clinic Timings &amp; Profiles</h3>
+          <h3 class="footer-title">Clinic Timings and Profiles</h3>
           <ul class="footer-links">
-            <li>Monday – Sunday: 9:00 AM – 8:00 PM</li>
+            <li>Monday to Sunday: 9:00 AM to 8:00 PM</li>
             <li><a href="tel:+919058985577">Call: +91 90589 85577</a></li>
             <li><a href="tel:+918923835003">Alt: +91 89238 35003</a></li>
             <li><a href="mailto:agarwaldrpravin@gmail.com">agarwaldrpravin@gmail.com</a></li>
-            <li><a href="https://share.google/PxCRH2GLF7Fx5Wew7" target="_blank" rel="noopener noreferrer">Google Profile</a></li>
+            <li><a href="https://share.google/PxCRH2GLF7Fx5Wew7" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
             <li><a href="https://www.justdial.com/Shikohabad/Drramgopal-Agarwal-ultrasound-and-imaging-clinic-Bara-Bazar-Shikohabad/9999P5612-5612-201103220023-N9X7_BZDET" target="_blank" rel="noopener noreferrer">Justdial Listing</a></li>
           </ul>
         </div>
@@ -705,14 +782,18 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Clinic Location on Google Maps &rarr;
+            Open Clinic Location on Google Maps
           </a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="footer-year">2026</span> Dr. Ramgopal Agarwal Diagnostic Clinic · Dr. Pravin Kumar Agarwal. All rights reserved.</span>
-        <span>Website: <a href="https://drpravinagarwal.in" style="color:#7cc4ff;">drpravinagarwal.in</a></span>
+        <span>Copyright 2026 Dr. Ramgopal Agarwal Diagnostic Clinic. All rights reserved.</span>
+        <span>
+          <a href="/privacy-policy.html" style="color:#7cc4ff;">Privacy Policy</a> |
+          <a href="/terms-and-conditions.html" style="color:#7cc4ff;">Terms and Conditions</a> |
+          <a href="https://drpravinagarwal.in" style="color:#7cc4ff;">drpravinagarwal.in</a>
+        </span>
       </div>
     </div>
   </footer>

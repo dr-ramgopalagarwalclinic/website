@@ -61,10 +61,10 @@
   --space-section: 84px;
   --container-max: 1220px;
 
-  /* Radii */
+  /* Radii - crisp architectural corners, no pill shapes */
   --radius-xs: 8px;
-  --radius-sm: 30px;
-  --radius-md: 50px;
+  --radius-sm: 12px;
+  --radius-md: 8px;
 
   /* Shadows */
   --shadow-1: rgba(0, 0, 0, 0.01) 0px 15px 15px -14px;
@@ -247,7 +247,7 @@ p {
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  background-color: var(--color-accent-active);
 }
 
 .btn:disabled {
@@ -535,11 +535,10 @@ p {
 /* Hero Section */
 .hero {
   position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at 82% 18%, rgba(16, 130, 227, 0.24), transparent 42%),
-    linear-gradient(135deg, var(--color-surface-footer) 0%, var(--color-surface-strong) 100%);
+  background-color: var(--color-surface-strong);
   color: var(--color-text-on-dark);
-  padding-block: 64px 76px;
+  padding-block: 56px 68px;
+  border-bottom: 1px solid var(--color-border-on-dark);
 }
 
 .hero__grid {
@@ -1000,12 +999,10 @@ p {
   border-radius: var(--radius-sm);
   padding: 28px;
   box-shadow: var(--shadow-3);
-  transition: transform var(--motion-duration-instant) var(--motion-ease),
-    border-color var(--motion-duration-instant) var(--motion-ease);
+  transition: border-color var(--motion-duration-instant) var(--motion-ease);
 }
 
 .facility-card:hover {
-  transform: translateY(-3px);
   border-color: var(--color-accent);
 }
 
@@ -1446,4 +1443,66 @@ p {
 .footer-map-link:hover {
   color: var(--color-text-on-dark);
   text-decoration: underline;
+}
+
+/* External Profiles & Legal Pages */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 780px) {
+  .profiles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-card {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  box-shadow: var(--shadow-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.profile-card__title {
+  font-size: var(--font-size-2xl);
+  margin-bottom: 8px;
+}
+
+.profile-card__desc {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.legal-container {
+  max-width: 820px;
+}
+
+.legal-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 32px;
+}
+
+.legal-body {
+  display: grid;
+  gap: 20px;
+}
+
+.legal-body h2 {
+  font-size: var(--font-size-2xl);
+  margin-top: 8px;
+}
+
+.legal-body p {
+  font-size: var(--font-size-md);
+  line-height: 1.7;
+  color: var(--color-text-primary);
 }

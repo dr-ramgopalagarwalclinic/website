@@ -52,6 +52,7 @@ test('buildEmailPayload builds safe Resend payload from form.drpravinagarwal.in 
   assert.equal(payload.from, 'Dr. Pravin Agarwal Clinic <appointments@form.drpravinagarwal.in>');
   assert.deepEqual(payload.to, ['agarwaldrpravin@gmail.com']);
   assert.equal(payload.reply_to, 'ramesh@example.com');
+  assert.equal(payload.subject, 'Clinic Inquiry: Ramesh <Kumar> (Ultrasound Abdomen)');
   assert.match(payload.html, /Ramesh &lt;Kumar&gt;/);
   assert.doesNotMatch(payload.html, /<Kumar>/);
 });

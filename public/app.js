@@ -285,7 +285,7 @@
         setStatus(
           statusEl,
           'success',
-          data.message || 'Thank you! Your inquiry has been sent to Dr. Pravin Agarwal’s clinic.'
+          data.message || 'Thank you! Your inquiry has been sent to the clinic team.'
         );
       } catch {
         setStatus(
