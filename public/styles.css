@@ -1255,14 +1255,16 @@ p {
 
 .consult-banner__right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .consult-banner__fee {
   font-size: 22px;
   font-weight: 700;
   color: var(--color-text-dark);
+  white-space: nowrap;
 }
 
 /* Diagnostic Tests & Fees Directory */
