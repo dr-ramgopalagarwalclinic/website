@@ -356,12 +356,16 @@ p {
   .topbar__inner {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 5px 14px;
+    gap: 4px 12px;
   }
   .topbar__items {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 5px 10px;
+    gap: 4px 10px;
+  }
+  .topbar__item {
+    white-space: normal;
+    text-align: center;
   }
   .topbar__sep {
     display: none;
@@ -1901,4 +1905,147 @@ p {
 
 .fab-btn--whatsapp:hover {
   background-color: #1fb857;
+}
+
+/* Comprehensive Mobile & Small-Viewport Polish */
+@media (max-width: 768px) {
+  :root {
+    --space-section: 54px;
+  }
+  .hero {
+    padding-block: 36px 46px;
+  }
+  .contact-band {
+    padding-block: 50px;
+  }
+  .page-banner {
+    padding-block: 34px 38px;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .approach-block {
+    margin-top: 44px;
+    padding-top: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .search-box {
+    order: -1;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .filter-tab {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .consult-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .consult-banner__right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header__inner {
+    min-height: 68px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand__logo {
+    width: 40px;
+    height: 40px;
+  }
+  .brand__name {
+    font-size: 17px;
+  }
+  .brand__sub {
+    font-size: 11px;
+  }
+  .btn {
+    white-space: normal;
+  }
+  .hero__cta-row {
+    flex-direction: column;
+  }
+  .hero__cta-row .btn,
+  .form-footer-row .btn,
+  .services-cta-bar .btn {
+    width: 100%;
+  }
+  .form-footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .clinic-card,
+  .about-panel,
+  .service-card,
+  .profile-card,
+  .prep-card,
+  .highlight-card,
+  .services-cta-bar,
+  .category-tile {
+    padding: 20px;
+  }
+  .price-list__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .price-list__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .about-facts li {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .about-facts strong {
+    text-align: left;
+  }
+  .facility-row {
+    padding-block: 22px;
+  }
+  .facility-row__num {
+    font-size: 32px;
+  }
+  .facility-row__title {
+    font-size: 20px;
+  }
+  .faq-btn {
+    font-size: 16.5px;
+    padding: 16px 0;
+  }
+  .site-footer {
+    padding-block: 48px 118px;
+  }
+  .footer-map-frame {
+    height: 200px;
+  }
+  .footer-bottom {
+    padding-right: 64px;
+  }
+  .floating-actions {
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+  .fab-btn {
+    width: 46px;
+    height: 46px;
+  }
 }
