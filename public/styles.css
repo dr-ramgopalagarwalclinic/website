@@ -1532,7 +1532,7 @@ p {
 .site-footer {
   background-color: var(--color-bg-navy);
   color: var(--color-text-muted-light);
-  padding-block: 68px 30px;
+  padding-block: 68px 88px;
 }
 
 .footer-grid {
