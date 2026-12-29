@@ -1,0 +1,126 @@
+{
+  "consultancy": {
+    "label": "Physician Consultancy",
+    "fee": 300,
+    "description": "Direct clinical evaluation and treatment planning by Dr. Pravin Kumar Agarwal (M.D. Physician)."
+  },
+  "categories": [
+    {
+      "id": "ultrasound",
+      "label": "Ultrasound & Sonography",
+      "badge": "Imaging",
+      "summary": "High-resolution diagnostic ultrasonography performed by PG-certified specialist.",
+      "items": [
+        { "name": "Ultrasound Abdomen", "price": 850 },
+        { "name": "Pregnancy Ultrasound", "price": 850 },
+        { "name": "Abdomen + Pregnancy Scan", "price": 1300 },
+        { "name": "Scrotal (Testis) Ultrasound", "price": 1000 },
+        { "name": "Thyroid Ultrasound", "price": 1200 },
+        { "name": "Antenatal / NT-NB Scan", "price": 1200 }
+      ]
+    },
+    {
+      "id": "xray",
+      "label": "Digital X-Ray",
+      "badge": "Imaging",
+      "summary": "Low-dose digital radiography with crisp reporting for chest, bone, joint, and spine evaluation.",
+      "items": [
+        { "name": "X-Ray Chest", "price": 400 },
+        { "name": "X-Ray Shoulder / Elbow / Wrist / Hand", "price": 400 },
+        { "name": "X-Ray Hip / Thigh / Knee / Ankle / Foot", "price": 400 },
+        { "name": "X-Ray P.N.S. (Sinuses)", "price": 400 },
+        { "name": "X-Ray K.U.B. Abdomen", "price": 400 },
+        { "name": "X-Ray L.S. Spine", "price": 400 },
+        { "name": "X-Ray Skull / Cervical / D.L. Spine", "price": 800 },
+        { "name": "Dental X-Ray", "price": 200 }
+      ]
+    },
+    {
+      "id": "fever",
+      "label": "Fever & Infection Panel",
+      "badge": "Pathology",
+      "summary": "Rapid 5-part CBC and vector-borne fever panels for accurate diagnosis.",
+      "items": [
+        { "name": "CBC (Hb%, TLC, DLC, Platelets) 5-Part", "price": 200 },
+        { "name": "Malaria (Antigen & Antibody)", "price": 100 },
+        { "name": "Dengue (NS1Ag, IgG & IgM)", "price": 600 },
+        { "name": "Widal Test", "price": 50 },
+        { "name": "Typhidot", "price": 300 },
+        { "name": "Eosinophilia", "price": 100 },
+        { "name": "CRP (C-Reactive Protein)", "price": 400 },
+        { "name": "ESR", "price": 50 },
+        { "name": "AFB / Mantoux Test", "price": 300 }
+      ]
+    },
+    {
+      "id": "heart",
+      "label": "Heart & ECG Care",
+      "badge": "Cardiac",
+      "summary": "In-house ECG and cardiac marker testing for chest pain, BP, and cholesterol.",
+      "items": [
+        { "name": "ECG (Electrocardiogram)", "price": 400 },
+        { "name": "Lipid Profile", "price": 400 },
+        { "name": "Cholesterol", "price": 100 },
+        { "name": "Trop-T (Troponin T)", "price": 500 },
+        { "name": "Trop-I (Troponin I)", "price": 500 }
+      ]
+    },
+    {
+      "id": "liver-kidney",
+      "label": "Liver, Jaundice & Kidney",
+      "badge": "Pathology",
+      "summary": "Comprehensive hepatic (LFT / Pelia) and renal (KFT) function panels.",
+      "items": [
+        { "name": "LFT (Liver Function Test)", "price": 450 },
+        { "name": "S-Bilirubin / SGPT / SGOT (each)", "price": 100 },
+        { "name": "HBsAg", "price": 100 },
+        { "name": "HCV", "price": 450 },
+        { "name": "KFT (Kidney Function Test)", "price": 750 },
+        { "name": "Serum Creatinine / Blood Urea (each)", "price": 100 },
+        { "name": "Urine Routine & Microscopy (R/M)", "price": 50 }
+      ]
+    },
+    {
+      "id": "diabetes-thyroid",
+      "label": "Diabetes & Thyroid",
+      "badge": "Metabolic",
+      "summary": "Glycemic monitoring and complete thyroid hormone profiles.",
+      "items": [
+        { "name": "HbA1c (3-Month Sugar Average)", "price": 400 },
+        { "name": "FBS / RBS / PPBS Blood Sugar (each)", "price": 50 },
+        { "name": "Thyroid Profile (T3, T4, TSH)", "price": 350 },
+        { "name": "TSH", "price": 200 },
+        { "name": "Free Thyroid (FT3, FT4, TSH)", "price": 950 }
+      ]
+    },
+    {
+      "id": "joint-bone",
+      "label": "Joint Pain & Arthritis",
+      "badge": "Pathology",
+      "summary": "Targeted vitamin, calcium, and autoimmune joint evaluations.",
+      "items": [
+        { "name": "Vitamin D3", "price": 1000 },
+        { "name": "RA Factor (Quantitative)", "price": 400 },
+        { "name": "HLA-B27", "price": 700 },
+        { "name": "Uric Acid", "price": 100 },
+        { "name": "Serum Calcium", "price": 100 }
+      ]
+    },
+    {
+      "id": "health-packages",
+      "label": "Health Checkups & Specialized",
+      "badge": "Packages",
+      "summary": "Preventive full-body checkups, antenatal panels, and specialized screening.",
+      "items": [
+        { "name": "Complete Health Checkup Package", "price": 2500 },
+        { "name": "Mini Health Checkup Package", "price": 1700 },
+        { "name": "Pregnancy Profile", "price": 550 },
+        { "name": "TORCH IgG / IgM (each)", "price": 950 },
+        { "name": "Prolactin / LH / FSH (each)", "price": 300 },
+        { "name": "PSA (Prostate Specific Antigen)", "price": 1000 },
+        { "name": "Serum Amylase / Lipase (each)", "price": 500 },
+        { "name": "Blood Group", "price": 50 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+/**
+ * Dr. Pravin Kumar Agarwal & Dr. Ramgopal Agarwal Diagnostic Clinic
+ * Client-side interactions: accessible navigation, diagnostic catalog filter/search,
+ * FAQ accordion, and Resend-backed contact form submission.
+ */
+
+(function () {
+  'use strict';
+
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // ── Mobile Navigation Drawer ────────────────────────────────
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setDrawerOpen(open) {
+    if (!menuToggle || !mobileDrawer) return;
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    if (open) {
+      mobileDrawer.hidden = false;
+      mobileDrawer.classList.add('is-open');
+    } else {
+      mobileDrawer.classList.remove('is-open');
+      mobileDrawer.hidden = true;
+    }
+  }
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!isOpen);
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setDrawerOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
+  // ── FAQ Accordion ───────────────────────────────────────────
+  const faqButtons = Array.from(document.querySelectorAll('.faq-btn'));
+  faqButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const panelId = button.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      panel.hidden = isExpanded;
+    });
+  });
+
+  // ── Diagnostic Services Catalog ─────────────────────────────
+  const tabsRoot = document.getElementById('service-tabs');
+  const gridRoot = document.getElementById('services-grid');
+  const searchInput = document.getElementById('service-search');
+
+  let catalogData = null;
+  let activeCategory = 'all';
+  let searchQuery = '';
+
+  function createEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function renderCatalog() {
+    if (!gridRoot || !catalogData) return;
+    const query = searchQuery.trim().toLowerCase();
+
+    const categories = (catalogData.categories || [])
+      .filter((cat) => activeCategory === 'all' || cat.id === activeCategory)
+      .map((cat) => {
+        const filteredItems = !query
+          ? cat.items
+          : cat.items.filter(
+              (item) =>
+                item.name.toLowerCase().includes(query) ||
+                cat.label.toLowerCase().includes(query) ||
+                cat.summary.toLowerCase().includes(query)
+            );
+        return { ...cat, items: filteredItems };
+      })
+      .filter((cat) => cat.items.length > 0);
+
+    gridRoot.innerHTML = '';
+
+    if (categories.length === 0) {
+      const empty = createEl('div', 'empty-state');
+      empty.style.gridColumn = '1 / -1';
+      empty.appendChild(
+        createEl(
+          'p',
+          '',
+          `No diagnostic tests matched "${searchQuery.trim()}". Please clear your search or call +91 90589 85577 to confirm test availability.`
+        )
+      );
+      gridRoot.appendChild(empty);
+      return;
+    }
+
+    categories.forEach((cat) => {
+      const card = createEl('article', 'service-card');
+
+      const top = createEl('div', 'service-card__top');
+      top.appendChild(createEl('h3', 'service-card__title', cat.label));
+      top.appendChild(createEl('span', 'service-card__badge', cat.badge));
+      card.appendChild(top);
+
+      card.appendChild(createEl('p', 'service-card__summary', cat.summary));
+
+      const list = createEl('ul', 'price-list');
+      cat.items.forEach((item) => {
+        const row = createEl('li', 'price-list__row');
+        row.appendChild(createEl('span', 'price-list__name', item.name));
+        row.appendChild(createEl('span', 'price-list__fee', `Rs. ${Number(item.price).toLocaleString('en-IN')}`));
+        list.appendChild(row);
+      });
+
+      card.appendChild(list);
+      gridRoot.appendChild(card);
+    });
+  }
+
+  function initServiceTabs(categories) {
+    if (!tabsRoot) return;
+    categories.forEach((cat) => {
+      const btn = createEl('button', 'filter-tab', cat.label);
+      btn.type = 'button';
+      btn.dataset.category = cat.id;
+      btn.setAttribute('aria-pressed', 'false');
+      tabsRoot.appendChild(btn);
+    });
+
+    tabsRoot.addEventListener('click', (event) => {
+      const btn = event.target.closest('.filter-tab');
+      if (!btn) return;
+      activeCategory = btn.dataset.category || 'all';
+      tabsRoot.querySelectorAll('.filter-tab').forEach((tab) => {
+        tab.setAttribute('aria-pressed', tab === btn ? 'true' : 'false');
+      });
+      renderCatalog();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (event) => {
+      searchQuery = event.target.value || '';
+      renderCatalog();
+    });
+  }
+
+  if (gridRoot) {
+    fetch('/data/services.json')
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load service catalog');
+        return res.json();
+      })
+      .then((data) => {
+        catalogData = data;
+        initServiceTabs(data.categories || []);
+        renderCatalog();
+      })
+      .catch(() => {
+        gridRoot.innerHTML = '';
+        const fallback = createEl(
+          'div',
+          'empty-state',
+          'Diagnostic menu is temporarily unavailable. Please call +91 90589 85577 or +91 89238 35003 for test fees and slots.'
+        );
+        fallback.style.gridColumn = '1 / -1';
+        gridRoot.appendChild(fallback);
+      });
+  }
+
+  // ── Contact / Appointment Forms ─────────────────────────────
+  const forms = Array.from(document.querySelectorAll('.js-contact-form'));
+
+  function setStatus(statusEl, kind, text) {
+    if (!statusEl) return;
+    statusEl.className = 'form-status';
+    if (kind === 'success') statusEl.classList.add('is-success');
+    if (kind === 'error') statusEl.classList.add('is-error');
+    statusEl.textContent = text;
+  }
+
+  function clearInvalid(form) {
+    form.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
+      el.removeAttribute('aria-invalid');
+    });
+  }
+
+  forms.forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearInvalid(form);
+
+      const statusEl = form.querySelector('.form-status');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Submit';
+
+      const formData = new FormData(form);
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        service: String(formData.get('service') || '').trim(),
+        preferredDate: String(formData.get('preferredDate') || '').trim(),
+        message: String(formData.get('message') || '').trim(),
+        website: String(formData.get('website') || '').trim(),
+        consent: formData.get('consent') === 'on',
+        source: form.dataset.source || 'Website Form',
+      };
+
+      const digits = payload.phone.replace(/\D/g, '');
+      if (payload.name.length < 2) {
+        const input = form.querySelector('[name="name"]');
+        if (input) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+        }
+        setStatus(statusEl, 'error', 'Please enter your full name.');
+        return;
+      }
+      if (digits.length < 10 || digits.length > 15) {
+        const input = form.querySelector('[name="phone"]');
+        if (input) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+        }
+        setStatus(statusEl, 'error', 'Please enter a valid 10-digit mobile number.');
+        return;
+      }
+      if (!payload.consent) {
+        const input = form.querySelector('[name="consent"]');
+        if (input) input.focus();
+        setStatus(statusEl, 'error', 'Please check the consent box before submitting.');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-loading');
+        submitBtn.textContent = 'Sending Request...';
+      }
+      setStatus(statusEl, '', '');
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          if (data.fieldErrors) {
+            Object.keys(data.fieldErrors).forEach((fieldName) => {
+              const el = form.querySelector(`[name="${fieldName}"]`);
+              if (el) el.setAttribute('aria-invalid', 'true');
+            });
+          }
+          setStatus(
+            statusEl,
+            'error',
+            data.error || 'Could not send your request. Please call +91 90589 85577 directly.'
+          );
+          return;
+        }
+
+        form.reset();
+        setStatus(
+          statusEl,
+          'success',
+          data.message || 'Thank you! Your inquiry has been sent to Dr. Pravin Agarwal’s clinic.'
+        );
+      } catch {
+        setStatus(
+          statusEl,
+          'error',
+          'Network error. Please call +91 90589 85577 or +91 89238 35003 directly.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('is-loading');
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  });
+})();
