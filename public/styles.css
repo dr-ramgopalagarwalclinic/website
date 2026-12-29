@@ -294,12 +294,13 @@ p {
   opacity: 0.85;
 }
 
-/* Slim Single-Row Medical Topbar */
+/* Slim Single-Row Medical Topbar (Light Medical Ice-Blue) */
 .topbar {
-  background-color: var(--color-bg-navy);
-  color: var(--color-text-muted-light);
+  background-color: var(--color-bg-white);
+  color: var(--color-text-body);
   font-size: 12.5px;
   line-height: 1.4;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .topbar__inner {
@@ -323,25 +324,25 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-text-muted-light);
+  color: var(--color-text-body);
   white-space: nowrap;
 }
 
 .topbar__item strong {
-  color: var(--color-text-light);
+  color: var(--color-text-dark);
 }
 
 .topbar__sep {
-  color: rgba(220, 225, 233, 0.35);
+  color: var(--color-border-input);
 }
 
 .topbar__item a {
-  color: var(--color-text-light);
+  color: var(--color-primary);
   font-weight: 700;
 }
 
 .topbar__item a:hover {
-  color: #7cc4ff;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
@@ -916,14 +917,12 @@ p {
   background-color: var(--color-bg-ice-alt);
 }
 
-.section--navy {
-  background-color: var(--color-bg-navy);
-  color: var(--color-text-muted-light);
-}
-
-.section--navy h2,
-.section--navy h3 {
-  color: var(--color-text-light);
+.section--soft-blue {
+  background-color: var(--color-bg-ice);
+  background-image: radial-gradient(circle at 15% 20%, rgba(16, 130, 227, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(0, 141, 235, 0.05), transparent 48%);
+  border-top: 1px solid rgba(207, 213, 216, 0.55);
+  border-bottom: 1px solid rgba(207, 213, 216, 0.55);
 }
 
 /* About Us & Our Approach (Matching drvikasbansalneuro.com rhythm) */
@@ -1307,10 +1306,11 @@ p {
 }
 
 .prep-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--color-border-dark);
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: 26px;
+  box-shadow: var(--shadow-card);
 }
 
 .prep-card__tag {
@@ -1318,18 +1318,18 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #7cc4ff;
+  color: var(--color-primary);
   margin-bottom: 10px;
 }
 
 .prep-card__title {
   font-size: 20px;
-  color: var(--color-text-light);
+  color: var(--color-text-dark);
   margin-bottom: 10px;
 }
 
 .prep-card__desc {
-  color: var(--color-text-muted-light);
+  color: var(--color-text-body);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -1411,10 +1411,35 @@ p {
 
 .highlight-card--blue {
   background: var(--color-primary-bright);
+  color: var(--color-text-light);
 }
 
-.highlight-card--navy {
-  background: var(--color-bg-navy);
+.highlight-card--soft {
+  background: var(--color-bg-white);
+  border: 1.5px solid #c5dff8;
+  color: var(--color-text-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.highlight-card--soft .highlight-card__label {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.highlight-card--soft .highlight-card__title {
+  color: var(--color-text-dark);
+}
+
+.highlight-card--soft .highlight-card__desc {
+  color: var(--color-text-body);
+}
+
+.highlight-card--soft .highlight-card__link {
+  color: var(--color-primary);
+}
+
+.highlight-card--soft .highlight-card__link:hover {
+  color: var(--color-primary-hover);
 }
 
 .highlight-card__label {
@@ -1528,11 +1553,13 @@ p {
   text-decoration: underline;
 }
 
-/* Deep Navy Footer with Embedded Shikohabad Map (Matching drvikasbansalneuro.com) */
+/* Light Ice-Blue Medical Footer with Embedded Shikohabad Map */
 .site-footer {
-  background-color: var(--color-bg-navy);
-  color: var(--color-text-muted-light);
-  padding-block: 68px 88px;
+  background-color: var(--color-bg-ice);
+  background-image: linear-gradient(180deg, #eef6ff 0%, #f4faff 100%);
+  color: var(--color-text-body);
+  border-top: 1px solid var(--color-border);
+  padding-block: 68px 96px;
 }
 
 .footer-grid {
@@ -1540,7 +1567,7 @@ p {
   grid-template-columns: 0.8fr 1.05fr 1.25fr;
   gap: 40px;
   padding-bottom: 40px;
-  border-bottom: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border);
 }
 
 @media (max-width: 960px) {
@@ -1559,7 +1586,7 @@ p {
 }
 
 .footer-title {
-  color: var(--color-text-light);
+  color: var(--color-text-dark);
   font-size: 19px;
   font-weight: 700;
   margin-bottom: 18px;
@@ -1575,7 +1602,8 @@ p {
 }
 
 .footer-links a {
-  color: var(--color-text-muted-light);
+  color: var(--color-text-body);
+  font-weight: 500;
 }
 
 .footer-links a:hover {
@@ -1589,25 +1617,25 @@ p {
 .footer-info-group p {
   font-size: 15px;
   line-height: 1.65;
-  color: var(--color-text-muted-light);
+  color: var(--color-text-body);
 }
 
 .footer-info-group a {
-  color: var(--color-text-light);
-  font-weight: 500;
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 .footer-info-group a:hover {
-  color: #7cc4ff;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
 .footer-map-frame {
   width: 100%;
   height: 230px;
-  border: 0;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: #0d3247;
+  background: var(--color-bg-white);
 }
 
 .footer-map-link {
@@ -1615,14 +1643,14 @@ p {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  color: #7cc4ff;
+  color: var(--color-primary);
   font-weight: 700;
   font-size: 14px;
   text-decoration: underline;
 }
 
 .footer-map-link:hover {
-  color: var(--color-text-light);
+  color: var(--color-primary-hover);
 }
 
 .footer-bottom {
@@ -1632,35 +1660,55 @@ p {
   justify-content: space-between;
   gap: 14px;
   padding-top: 24px;
+  padding-right: 76px;
   font-size: 13.5px;
-  color: var(--color-text-footer-muted);
+  color: var(--color-text-body);
 }
 
 .footer-bottom a {
-  color: var(--color-text-muted-light);
+  color: var(--color-text-dark);
+  font-weight: 500;
 }
 
 .footer-bottom a:hover {
   color: var(--color-primary);
 }
 
-/* Floating WhatsApp Shortcut (Matching drvikasbansalneuro.com) */
-.whatsapp-fab {
+/* Floating Quick Actions (Call + WhatsApp) */
+.floating-actions {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 20px;
   z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.fab-btn {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background-color: var(--color-whatsapp);
   color: var(--color-text-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 26, 41, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 26, 41, 0.2);
 }
 
-.whatsapp-fab:hover {
+.fab-btn--call {
+  background-color: var(--color-primary);
+}
+
+.fab-btn--call:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.fab-btn--whatsapp {
+  background-color: var(--color-whatsapp);
+}
+
+.fab-btn--whatsapp:hover {
   background-color: #1fb857;
 }
