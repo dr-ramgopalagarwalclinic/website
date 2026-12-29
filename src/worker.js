@@ -124,12 +124,14 @@ export function buildEmailPayload(data, env = {}) {
     ['Submitted (IST)', istNow],
   ];
 
-  const tableRowsHtml = rows
+  const stackedRowsHtml = rows
     .map(
       ([label, val]) => `
         <tr>
-          <td style="padding:10px 14px;border-bottom:1px solid #dce1e9;color:#626b6d;font-weight:600;width:36%;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:10px 14px;border-bottom:1px solid #dce1e9;color:#001a29;font-weight:500;">${escapeHtml(val)}</td>
+          <td style="padding:12px 0;border-bottom:1px solid #e6eef7;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#5a6b7c;margin-bottom:4px;">${escapeHtml(label)}</div>
+            <div style="font-size:15px;line-height:1.5;font-weight:600;color:#001a29;word-break:break-word;">${escapeHtml(val)}</div>
+          </td>
         </tr>`
     )
     .join('');
@@ -140,26 +142,42 @@ export function buildEmailPayload(data, env = {}) {
 
   const html = `<!DOCTYPE html>
 <html lang="en">
-<body style="margin:0;padding:24px;background:#f4faff;font-family:'DM Sans',Arial,sans-serif;color:#001a29;">
-  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #dce1e9;border-radius:16px;overflow:hidden;">
-    <div style="background:#002134;color:#ffffff;padding:24px 28px;">
-      <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#8cc8ff;font-weight:700;">Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)</div>
-      <h1 style="margin:8px 0 4px;font-size:22px;line-height:1.3;color:#ffffff;">New Appointment &amp; Inquiry</h1>
-      <p style="margin:0;font-size:14px;color:#dce1e9;">Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography)</p>
-    </div>
-    <div style="padding:24px 28px;">
-      <table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:20px;">
-        ${tableRowsHtml}
-      </table>
-      <div style="background:#f4faff;border:1px solid #dce1e9;border-radius:12px;padding:16px;">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#1082e3;margin-bottom:8px;">Patient Message / Symptoms</div>
-        <div style="font-size:15px;line-height:1.6;color:#001a29;">${messageHtml}</div>
-      </div>
-    </div>
-    <div style="padding:16px 28px;background:#f4faff;border-top:1px solid #dce1e9;font-size:12px;color:#626b6d;">
-      Sent via <strong>drpravinagarwal.in</strong> (${escapeHtml(fromEmail)}) | Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Shikohabad, UP 283135
-    </div>
-  </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:12px;background-color:#f4faff;font-family:'DM Sans',Arial,sans-serif;color:#001a29;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:580px;margin:0 auto;background-color:#ffffff;border:1px solid #d5e4f3;border-radius:12px;overflow:hidden;">
+    <tr>
+      <td style="background-color:#eaf4fe;padding:20px 20px 18px;border-bottom:1px solid #cfe3f7;">
+        <div style="font-size:11px;letter-spacing:0.9px;text-transform:uppercase;color:#1082e3;font-weight:700;margin-bottom:6px;">Dr. Ramgopal Agarwal Diagnostic Clinic (Est. 1965)</div>
+        <h1 style="margin:0 0 4px;font-size:20px;line-height:1.3;color:#001a29;">New Appointment &amp; Inquiry</h1>
+        <p style="margin:0;font-size:13.5px;line-height:1.45;color:#465a6b;">Dr. Pravin Kumar Agarwal (M.D. Physician, PG in Ultrasonography)</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 20px 18px;background-color:#ffffff;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;">
+          ${stackedRowsHtml}
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0 20px 20px;background-color:#ffffff;">
+        <div style="background-color:#f4faff;border:1px solid #d8e7f6;border-radius:10px;padding:14px 16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:#1082e3;margin-bottom:6px;">Patient Message / Symptoms</div>
+          <div style="font-size:14.5px;line-height:1.6;color:#001a29;word-break:break-word;">${messageHtml}</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:14px 20px;background-color:#f4faff;border-top:1px solid #e1ecf7;font-size:12px;line-height:1.5;color:#5a6b7c;">
+        Sent via <strong>drpravinagarwal.in</strong> (${escapeHtml(fromEmail)})<br />
+        Katra Bazar, 5 Manjila, 1919, Near Chote Halwai, Shikohabad, UP 283135
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`;
 

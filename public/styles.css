@@ -37,13 +37,13 @@
   --font-family-primary: 'DM Sans', sans-serif;
   --font-size-xs: 13px;
   --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-base: 17px;
-  --font-size-xl: 19px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 44px;
-  --font-size-4xl: 54px;
-  --line-height-base: 1.647;
+  --font-size-md: 15px;
+  --font-size-base: 15.5px;
+  --font-size-xl: 17px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --line-height-base: 1.62;
 
   /* Radii & Shadows */
   --radius-btn: 10px;
@@ -55,7 +55,7 @@
 
   /* Layout & Motion */
   --container-max: 1240px;
-  --space-section: 84px;
+  --space-section: 64px;
   --motion-duration: 300ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -215,14 +215,14 @@ p {
 }
 
 .section-title {
-  font-size: clamp(29px, 3.8vw, var(--font-size-3xl));
-  line-height: 1.12;
-  margin-bottom: 14px;
+  font-size: clamp(23px, 2.8vw, var(--font-size-3xl));
+  line-height: 1.18;
+  margin-bottom: 12px;
 }
 
 .section-lead {
   font-size: var(--font-size-base);
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--color-text-body);
 }
 
@@ -521,10 +521,17 @@ p {
 
 .mobile-drawer {
   display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 16px;
+  width: min(250px, calc(100vw - 32px));
   background: var(--color-bg-white);
   color: var(--color-text-dark);
-  padding: 20px;
-  border-top: 1px solid var(--color-border);
+  padding: 10px 12px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 26, 41, 0.14);
+  z-index: 1050;
 }
 
 .mobile-drawer.is-open {
@@ -533,18 +540,24 @@ p {
 
 .mobile-drawer__list {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 2px;
 }
 
 .mobile-drawer__link {
   display: block;
-  padding: 10px 12px;
-  border-radius: var(--radius-btn);
+  padding: 7px 10px;
+  border-radius: 8px;
   color: var(--color-text-dark);
+  font-size: 14px;
   font-weight: 500;
+}
+
+.mobile-drawer .btn {
+  padding: 9px 14px;
+  font-size: 13.5px;
 }
 
 .mobile-drawer__link:hover {
@@ -593,11 +606,11 @@ p {
 }
 
 .hero__title {
-  font-size: clamp(32px, 4.4vw, var(--font-size-4xl));
+  font-size: clamp(26px, 3.4vw, var(--font-size-4xl));
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
   color: var(--color-text-dark);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hero__title span {
@@ -605,11 +618,11 @@ p {
 }
 
 .hero__subtitle {
-  font-size: 18px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.62;
   color: var(--color-text-body);
-  max-width: 600px;
-  margin-bottom: 24px;
+  max-width: 580px;
+  margin-bottom: 20px;
 }
 
 .hero__creds {
@@ -754,17 +767,17 @@ p {
 }
 
 .contact-band__title {
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.13;
-  margin-bottom: 16px;
+  font-size: clamp(24px, 2.8vw, 33px);
+  line-height: 1.18;
+  margin-bottom: 12px;
 }
 
 .contact-band__lead {
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.62;
   color: var(--color-text-body);
   max-width: 420px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .contact-band__direct {
@@ -1062,7 +1075,7 @@ p {
 }
 
 .facility-row__num {
-  font-size: 42px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1;
   color: #cfd5d8;
@@ -1070,15 +1083,15 @@ p {
 }
 
 .facility-row__title {
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.28;
   color: var(--color-text-dark);
 }
 
 .facility-row__desc {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.58;
   color: var(--color-text-body);
 }
 
@@ -1223,15 +1236,15 @@ p {
 }
 
 .page-banner__title {
-  font-size: clamp(30px, 3.8vw, 44px);
-  line-height: 1.13;
-  margin-bottom: 12px;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.16;
+  margin-bottom: 10px;
 }
 
 .page-banner__sub {
-  font-size: 17px;
+  font-size: 15.5px;
   color: var(--color-text-body);
-  max-width: 680px;
+  max-width: 660px;
 }
 
 .consult-banner {
@@ -1537,11 +1550,11 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 0;
+  padding: 18px 0;
   background: transparent;
   border: none;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-text-dark);
   text-align: left;
@@ -1553,7 +1566,7 @@ p {
 }
 
 .faq-icon {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
   color: var(--color-text-dark);
   flex-shrink: 0;
@@ -1566,10 +1579,10 @@ p {
 }
 
 .faq-panel {
-  padding: 0 0 20px;
+  padding: 0 0 18px;
   color: var(--color-text-body);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.62;
 }
 
 .faq-cards {
@@ -1648,8 +1661,8 @@ p {
 
 .highlight-card__title {
   color: var(--color-text-light);
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
 }
 
 .highlight-card__desc {
@@ -2021,14 +2034,14 @@ p {
     padding-block: 22px;
   }
   .facility-row__num {
-    font-size: 32px;
+    font-size: 24px;
   }
   .facility-row__title {
-    font-size: 20px;
+    font-size: 18px;
   }
   .faq-btn {
-    font-size: 16.5px;
-    padding: 16px 0;
+    font-size: 15px;
+    padding: 15px 0;
   }
   .site-footer {
     padding-block: 48px 118px;

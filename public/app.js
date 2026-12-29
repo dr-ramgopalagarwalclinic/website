@@ -45,6 +45,12 @@
         menuToggle.focus();
       }
     });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+      if (mobileDrawer.contains(event.target) || menuToggle.contains(event.target)) return;
+      setDrawerOpen(false);
+    });
   }
 
   // FAQ Accordion

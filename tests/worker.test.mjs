@@ -55,6 +55,8 @@ test('buildEmailPayload builds safe Resend payload from form.drpravinagarwal.in 
   assert.equal(payload.subject, 'Clinic Inquiry: Ramesh <Kumar> (Ultrasound Abdomen)');
   assert.match(payload.html, /Ramesh &lt;Kumar&gt;/);
   assert.doesNotMatch(payload.html, /<Kumar>/);
+  assert.doesNotMatch(payload.html, /background(?:-color)?:\s*#00(?:2134|1a29|0000|0)/i);
+  assert.match(payload.html, /name="viewport"/);
 });
 
 test('GET /api/health returns service status', async () => {
