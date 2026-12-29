@@ -1,7 +1,7 @@
 /**
- * Dr. Pravin Kumar Agarwal & Dr. Ramgopal Agarwal Diagnostic Clinic
- * Client-side interactions: accessible navigation, diagnostic catalog filter/search,
- * FAQ accordion, and Resend-backed contact form submission.
+ * Dr. Pravin Kumar Agarwal | Dr. Ramgopal Agarwal Diagnostic Clinic
+ * Client interactions: navigation drawer, FAQ accordion, diagnostic catalog
+ * filtering with click-to-inquire pre-fill, and Resend contact form submission.
  */
 
 (function () {
@@ -12,7 +12,7 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // ── Mobile Navigation Drawer ────────────────────────────────
+  // Mobile Navigation Drawer
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
 
@@ -47,7 +47,7 @@
     });
   }
 
-  // ── FAQ Accordion ───────────────────────────────────────────
+  // FAQ Accordion
   const faqButtons = Array.from(document.querySelectorAll('.faq-btn'));
   faqButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -61,9 +61,10 @@
     });
   });
 
-  // ── Diagnostic Services Catalog ─────────────────────────────
+  // Diagnostic Services Catalog
   const tabsRoot = document.getElementById('service-tabs');
   const gridRoot = document.getElementById('services-grid');
+  const summaryRoot = document.getElementById('catalog-summary');
   const searchInput = document.getElementById('service-search');
 
   let catalogData = null;
@@ -75,6 +76,34 @@
     if (className) el.className = className;
     if (text !== undefined) el.textContent = text;
     return el;
+  }
+
+  function prefillContactForTest(categoryLabel, testName, price) {
+    const contactSection = document.getElementById('contact');
+    const selectEl = document.getElementById('contact-service');
+    const messageEl = document.getElementById('contact-message');
+    const nameEl = document.getElementById('contact-name');
+
+    if (selectEl) {
+      const optionValue = `${testName} (Rs. ${Number(price).toLocaleString('en-IN')})`;
+      let existing = Array.from(selectEl.options).find((opt) => opt.value === optionValue);
+      if (!existing) {
+        existing = new Option(optionValue, optionValue);
+        selectEl.add(existing, 0);
+      }
+      selectEl.value = optionValue;
+    }
+
+    if (messageEl && !messageEl.value.trim()) {
+      messageEl.value = `Inquiry for ${testName} (${categoryLabel}, listed tariff Rs. ${Number(price).toLocaleString('en-IN')}). Please confirm timing and preparation.`;
+    }
+
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (nameEl) {
+      setTimeout(() => nameEl.focus({ preventScroll: true }), 250);
+    }
   }
 
   function renderCatalog() {
@@ -96,6 +125,14 @@
       })
       .filter((cat) => cat.items.length > 0);
 
+    const totalShown = categories.reduce((sum, cat) => sum + cat.items.length, 0);
+    if (summaryRoot) {
+      summaryRoot.textContent =
+        totalShown > 0
+          ? `Showing ${totalShown} test${totalShown === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}.`
+          : 'No matching tests found.';
+    }
+
     gridRoot.innerHTML = '';
 
     if (categories.length === 0) {
@@ -105,7 +142,7 @@
         createEl(
           'p',
           '',
-          `No diagnostic tests matched "${searchQuery.trim()}". Please clear your search or call +91 90589 85577 to confirm test availability.`
+          `No diagnostic tests matched "${searchQuery.trim()}". Clear your search or call +91 90589 85577 to confirm test availability.`
         )
       );
       gridRoot.appendChild(empty);
@@ -126,7 +163,21 @@
       cat.items.forEach((item) => {
         const row = createEl('li', 'price-list__row');
         row.appendChild(createEl('span', 'price-list__name', item.name));
-        row.appendChild(createEl('span', 'price-list__fee', `Rs. ${Number(item.price).toLocaleString('en-IN')}`));
+
+        const actions = createEl('span', 'price-list__actions');
+        actions.appendChild(
+          createEl('span', 'price-list__fee', `Rs. ${Number(item.price).toLocaleString('en-IN')}`)
+        );
+
+        const bookBtn = createEl('button', 'price-list__book', 'Inquire');
+        bookBtn.type = 'button';
+        bookBtn.setAttribute('aria-label', `Inquire about ${item.name}`);
+        bookBtn.addEventListener('click', () =>
+          prefillContactForTest(cat.label, item.name, item.price)
+        );
+        actions.appendChild(bookBtn);
+
+        row.appendChild(actions);
         list.appendChild(row);
       });
 
@@ -186,7 +237,7 @@
       });
   }
 
-  // ── Contact / Appointment Forms ─────────────────────────────
+  // Contact and Appointment Forms
   const forms = Array.from(document.querySelectorAll('.js-contact-form'));
 
   function setStatus(statusEl, kind, text) {
