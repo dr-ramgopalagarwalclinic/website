@@ -330,16 +330,6 @@ export default {
       return handleContact(request, env);
     }
 
-    if (url.pathname === '/privacy-policy') {
-      const targetUrl = new URL('/privacy-policy.html', url.origin);
-      if (env.ASSETS) return env.ASSETS.fetch(new Request(targetUrl, request));
-    }
-
-    if (url.pathname === '/terms-and-conditions') {
-      const targetUrl = new URL('/terms-and-conditions.html', url.origin);
-      if (env.ASSETS) return env.ASSETS.fetch(new Request(targetUrl, request));
-    }
-
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }

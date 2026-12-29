@@ -37,5 +37,5 @@
 - Mini Health Checkup Package: Rs. 1,700
 
 ## Policy Pages
-- Privacy Policy: https://drpravinagarwal.in/privacy-policy.html
-- Terms and Conditions: https://drpravinagarwal.in/terms-and-conditions.html
+- Privacy Policy: https://drpravinagarwal.in/privacy-policy
+- Terms and Conditions: https://drpravinagarwal.in/terms-and-conditions
