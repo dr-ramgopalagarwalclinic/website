@@ -11,7 +11,7 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "FROM_EMAIL": "appointments@form.drpravinagarwal.in",
+    "FROM_EMAIL": "form@drpravinagarwal.in",
     "TO_EMAIL": "agarwaldrpravin@gmail.com",
     "SITE_NAME": "Dr. Ramgopal Agarwal Diagnostic Clinic"
   },

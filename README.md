@@ -7,7 +7,7 @@ This repository is intentionally separate from the internal clinic operations po
 ## Architecture
 - **Frontend**: Static HTML/CSS/JS in `public/` styled with DM Sans and semantic design tokens (WCAG 2.2 AA).
 - **Backend**: Cloudflare Worker (`src/worker.js`) serving static assets and `POST /api/contact` via the Resend API.
-- **Email Delivery**: Inquiries are sent from `appointments@form.drpravinagarwal.in` to `agarwaldrpravin@gmail.com`.
+- **Email Delivery**: Inquiries are sent from `form@drpravinagarwal.in` to `agarwaldrpravin@gmail.com`.
 
 ## Development & Deployment
 ```bash

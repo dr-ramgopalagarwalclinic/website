@@ -32,7 +32,7 @@ test('validateContactInput traps honeypot spam silently', () => {
   assert.equal(res.spam, true);
 });
 
-test('buildEmailPayload builds safe Resend payload from form.drpravinagarwal.in to agarwaldrpravin@gmail.com', () => {
+test('buildEmailPayload builds safe Resend payload from form@drpravinagarwal.in to agarwaldrpravin@gmail.com', () => {
   const payload = buildEmailPayload(
     {
       name: 'Ramesh <Kumar>',
@@ -44,12 +44,12 @@ test('buildEmailPayload builds safe Resend payload from form.drpravinagarwal.in 
       sourceSection: 'Hero Quick Form',
     },
     {
-      FROM_EMAIL: 'appointments@form.drpravinagarwal.in',
+      FROM_EMAIL: 'form@drpravinagarwal.in',
       TO_EMAIL: 'agarwaldrpravin@gmail.com',
     }
   );
 
-  assert.equal(payload.from, 'Dr. Pravin Agarwal Clinic <appointments@form.drpravinagarwal.in>');
+  assert.equal(payload.from, 'Dr. Pravin Agarwal Clinic <form@drpravinagarwal.in>');
   assert.deepEqual(payload.to, ['agarwaldrpravin@gmail.com']);
   assert.equal(payload.reply_to, 'ramesh@example.com');
   assert.equal(payload.subject, 'Clinic Inquiry: Ramesh <Kumar> (Ultrasound Abdomen)');

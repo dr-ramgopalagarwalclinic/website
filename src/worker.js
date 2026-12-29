@@ -103,7 +103,7 @@ export function validateContactInput(raw) {
 }
 
 export function buildEmailPayload(data, env = {}) {
-  const fromEmail = env.FROM_EMAIL || 'appointments@form.drpravinagarwal.in';
+  const fromEmail = env.FROM_EMAIL || 'form@drpravinagarwal.in';
   const toEmail = env.TO_EMAIL || 'agarwaldrpravin@gmail.com';
   const istNow = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
